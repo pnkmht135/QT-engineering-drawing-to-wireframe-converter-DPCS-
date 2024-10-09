@@ -86,3 +86,24 @@ struct Orthograpic_set {
     struct Vertex_2d* correspoence3;
 //each point correspondence is a list of 3 vertexes, one in each projection
 };
+
+struct Translation_vector {
+    float x;
+    float y;
+    float z;
+};
+
+struct Unit_vector {
+    float x;
+    float y;
+    float z;
+};
+
+struct Slicing_plane {
+    int Kept_side;
+
+    float x;
+    float y;
+    float z;
+    float RHS;
+};
