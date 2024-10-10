@@ -1,8 +1,6 @@
 
 struct Vertex_3d {
-    float x;
-    float y;
-    float z;
+    float coords[3];
 
     int edgesNum; //how many edges is the vertex associated with
     struct Edge_3d* edgeList; //list of associated edges
@@ -11,9 +9,9 @@ struct Vertex_3d {
 };
 
 struct Edge_3d {
-    struct Vertex_3d* V1;
-    struct Vertex_3d* V2;
-    struct Loop* loops; //Every edge will be associaged with 2 loops/faces
+    struct Vertex_3d* vertices[2]; //list of 2 vertex pointers
+
+    struct Loop loops[2]; //Every edge will be associaged with 2 loops/faces
     
     struct brepObj* object;
 };
@@ -52,8 +50,7 @@ struct brepObj {
 };
 
 struct Vertex_2d {
-    float x;
-    float y;
+    float coords[2];
 
     int edgesNum; //how many edges is the vertex associated with
     struct Edge_2d* edgeList; //list of associated edges
@@ -62,8 +59,8 @@ struct Vertex_2d {
 };
 
 struct Edge_2d {
-    struct Vertex_2d* V1;
-    struct Vertex_2d* V2;
+    struct Vertex_2d* vertices[2]; //list of 2 vertex pointers
+
     int dotted; //is the edge/segment dotted or not
 
     struct Graph* graph;
@@ -78,12 +75,13 @@ struct Graph {
 };
 
 struct Orthograpic_set {
-    struct Graph* projections;
+    struct Graph projections[3];
+// Assure that the index number of vertex in each graph corresponds to the point label.
 
-    struct Vertex_2d* correspoence0;
-    struct Vertex_2d* correspoence1;
-    struct Vertex_2d* correspoence2;
-    struct Vertex_2d* correspoence3;
+    struct Vertex_2d* correspoence0; //point x0 in all projections
+    struct Vertex_2d* correspoence1; //point x1 in all projections
+    struct Vertex_2d* correspoence2; //point x2 in all projections
+    struct Vertex_2d* correspoence3; //point x3 in all projections
 //each point correspondence is a list of 3 vertexes, one in each projection
 };
 
