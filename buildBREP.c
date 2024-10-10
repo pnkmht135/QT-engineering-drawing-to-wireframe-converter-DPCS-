@@ -5,7 +5,8 @@
 #include "structs.h"
 #endif
 
-void makeBREP(struct Orthograpic_set proj){
+void makeBREP_1(struct CorrospondingGraph_set proj){
+// This function uses 2 projections, where all point correspondences are given
     if (!(proj.projections[0].vertexNum==proj.projections[1].vertexNum && proj.projections[2].vertexNum==proj.projections[1].vertexNum)){
         printf("Incomplete point descriptions given.");
         return;
@@ -37,9 +38,71 @@ void makeBREP(struct Orthograpic_set proj){
         float d=deltx_set1[i].coords[1]*eset[1][1][0]/eset[1][1][1]-deltx_set1[i].coords[0];
         float e=eset[1][0][0]-eset[1][0][1]*eset[1][1][0]/eset[1][1][1];
 
+// alpha i (3d x coordinate)
         deltX_3d[i].coords[0]=-(b-a*d)/(c-e*a); //alpha i
-        deltX_3d[i].coords[2]=(c*deltX_3d[i].coords[0]-b)/a; //gamma i
-        deltX_3d[i].coords[1]=(deltX_3d[i].coords[0]*eset[0][0][0]); //beta i
-        
+// gamma i (3d z coordinate)
+        deltX_3d[i].coords[2]=(-c*deltX_3d[i].coords[0]-b)/a; //gamma i
+// beta i (3d y coordinate)
+        deltX_3d[i].coords[1]=(deltx_set[i].coords[0]-deltX_3d[i].coords[0]*eset[0][0][0]-deltX_3d[i].coords[2]*eset[0][2][0])/eset[0][1][0]; //beta i    
     }   
+
+    struct brepObj object;
+    object.vertexNum=vertices;
+    object.vertexList=deltX_3d;
+
+    // ADD EDGES AND FACES LATER
+    
+}
+
+struct brepObj ortho_vertexes(struct Orthograpic_set proj){//returns a partial brep object
+    //assume first view is the front (xy) plane
+    struct Vertex_2d* xy=proj.projections[0].vertexList;
+    struct Vertex_2d* yz=proj.projections[1].vertexList;
+    struct Vertex_2d* xz=proj.projections[2].vertexList;
+    int viewed_xy[proj.projections[0].vertexNum];
+    memset(viewed_xy, 0, proj.projections[0].vertexNum * sizeof(int));
+    int viewed_yz[proj.projections[1].vertexNum];
+    memset(viewed_yz, 0, proj.projections[1].vertexNum * sizeof(int));
+    int viewed_xz[proj.projections[2].vertexNum];
+    memset(viewed_xz, 0, proj.projections[2].vertexNum * sizeof(int));
+
+    struct Vertex_3d list[proj.projections[0].vertexNum*proj.projections[1].vertexNum];// how large should this be?
+    int temp1[100];
+    int temp2[100];
+    int vertNum3d=0;
+    for (int i=0;i<proj.projections[0].vertexNum;i++){//loop through 
+        viewed_xy[i]=1;
+        int n=0;
+        int m=0;
+        int x=xy[i].coords[0];//x
+        int y=xy[i].coords[1];//y
+        for (int j=0;j<proj.projections[1].vertexNum,viewed_yz[j]!=1;j++){//loop through yz elements
+            if (yz[j].coords[0]==y){
+                temp1[n]=j;
+                n+=1;
+            }
+        }
+        for (int j=0;j<proj.projections[2].vertexNum,viewed_xz[j]!=1;j++){//loop though xz elements
+            if (xz[j].coords[0]==x){
+                temp2[m]=j;
+                m+=1;
+            }
+        }
+        for (int j=0;j<n;j++){
+            for(int k=0;k<m;k++){
+                if (yz[temp1[j]].coords[1]==xz[temp2[k]].coords[1]){
+                    viewed_yz[temp1[j]]=1;
+                    viewed_xz[temp2[k]]=1;
+                    list[vertNum3d].coords[0]=x;
+                    list[vertNum3d].coords[1]=y;
+                    list[vertNum3d].coords[2]=yz[temp1[j]].coords[1];
+                    vertNum3d+=1;
+                }
+            }
+        }
+    }
+    struct brepObj object;
+    object.vertexList=list;
+    object.vertexNum=vertNum3d;
+    return object;//returns a partial brep object 
 }
