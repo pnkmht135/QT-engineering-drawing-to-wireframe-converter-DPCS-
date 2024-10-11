@@ -62,6 +62,8 @@ struct Edge_2d {
     struct Vertex_2d* vertices[2]; //list of 2 vertex pointers
 
     int dotted; //is the edge/segment dotted or not
+// change so that it has dotted segment info so that it can store
+// info even if only afew parts are dotted??
 
     struct Graph* graph;
 };
@@ -75,8 +77,9 @@ struct Graph {
 };
 
 struct CorrospondingGraph_set {
-    struct Graph projections[2];
-// Assure that the index number of vertex in each graph corresponds to the point label.
+    struct Graph projections[3];
+// Assume that the index number of vertex in each graph corresponds to the point label.
+// ok so here the third view is needed for the edges? 
 
     struct Vertex_2d X0[3]; //point x0 in all projections
     struct Vertex_2d X1[3]; //point x1 in all projections
