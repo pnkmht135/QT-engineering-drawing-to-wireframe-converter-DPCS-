@@ -127,15 +127,23 @@ int edgeExists(struct Vertex_2d v1,struct Vertex_2d v2) {
 void ortho_edges (struct brepObj object,struct Orthograpic_set proj,struct Vertex_2d** reference){
     //issue: how to refer back to 2d points once we have the 2d set? make a list and return in 
     //make a list L such that L[i] countaions 3 pointers corresponding to 2d points of 3d point i? 
+    int edgeNum=0;
+    struct Edge_3d list[object.vertexNum*object.vertexNum];
     for (int i=0;i<object.vertexNum;i++){
         for (int j=i;j<object.vertexNum;j++){
             if (edgeExists(reference[i][0],reference[j][0]) && edgeExists(reference[i][1],reference[j][1]) && edgeExists(reference[i][2],reference[j][2])){
                 struct Edge_3d edge;
                 edge.vertices[0]=&(object.vertexList[i]);
                 edge.vertices[1]=&(object.vertexList[j]);
+                list[edgeNum]=edge;
+                edgeNum+=1;
     //create 3d edge iff they have all orthographic projections have edge
             }
         }
      }
-}
+     object.edgeNum=edgeNum;
+     object.edgeList=list;
+     return;
+}//Need to account for the edge cases where a continous edge appears to 
+// be non-continous when an vertex projects on top of it
 
