@@ -1,3 +1,10 @@
+#ifndef MY_STRUCTS_H //INCLUDE GUARD
+#define MY_STRUCTS_H
+
+#ifdef __cplusplus
+extern "C" { //SO THAT C++ CAN ALSO USE THE STRUCTS
+#endif
+    
 
 typedef struct{
     float coords[3];
@@ -119,3 +126,8 @@ typedef struct{
     float z;
     float RHS;
 }Slicing_plane;
+
+#ifdef __cplusplus
+}
+#endif
+#endif
