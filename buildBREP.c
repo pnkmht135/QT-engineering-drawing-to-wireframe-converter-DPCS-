@@ -5,7 +5,7 @@
 #include "structs.h"
 #endif
 
-void makeBREP_1(struct CorrospondingGraph_set proj){
+void makeBREP_1(CorrospondingGraph_set proj){
 // This function uses 2 projections, where all point correspondences are given
     if (!(proj.projections[0].vertexNum==proj.projections[1].vertexNum && proj.projections[2].vertexNum==proj.projections[1].vertexNum)){
         printf("Incomplete point descriptions given.");
@@ -15,9 +15,9 @@ void makeBREP_1(struct CorrospondingGraph_set proj){
     int vertices=proj.projections[0].vertexNum;
     //for now assuming that all points given in each view
 
-    struct Vertex_2d* deltx_set=proj.projections[0].vertexList;
-    struct Vertex_2d* deltx_set1=proj.projections[1].vertexList;
-    struct Vertex_2d* deltx_set2=proj.projections[2].vertexList;
+    Vertex_2d* deltx_set=proj.projections[0].vertexList;
+    Vertex_2d* deltx_set1=proj.projections[1].vertexList;
+    Vertex_2d* deltx_set2=proj.projections[2].vertexList;
 
     float eset[3][3][2]; //view, e, e coord
     for (int i=0;i<3;i++){ //i corresponds to the view
@@ -30,7 +30,7 @@ void makeBREP_1(struct CorrospondingGraph_set proj){
     // there is a cleaner way of writing this 
     float scalar_set[vertices][3];
     // wait all point correspondences are needed.... brub
-    struct Vertex_3d deltX_3d[vertices];
+    Vertex_3d deltX_3d[vertices];
     for (int i=0;i<vertices;i++){//has correspondeces in deltx_set[i],deltx_setd[i],deltx_setdd[i]
         float a=eset[0][2][0]-(eset[0][2][1]*eset[0][1][0])/eset[0][1][1];
         float b=deltx_set[i].coords[1]*eset[0][1][0]/eset[0][1][1]-deltx_set[i].coords[0];
@@ -46,7 +46,7 @@ void makeBREP_1(struct CorrospondingGraph_set proj){
         deltX_3d[i].coords[1]=(deltx_set[i].coords[0]-deltX_3d[i].coords[0]*eset[0][0][0]-deltX_3d[i].coords[2]*eset[0][2][0])/eset[0][1][0]; //beta i    
     }   
 
-    struct brepObj object;
+    brepObj object;
     object.vertexNum=vertices;
     object.vertexList=deltX_3d;
 
@@ -54,11 +54,11 @@ void makeBREP_1(struct CorrospondingGraph_set proj){
     
 }
 
-int *ortho_vertexes(struct Orthograpic_set proj, struct brepObj object){//takes empty brep object and filles vertex info
+int *ortho_vertexes(Orthograpic_set proj,brepObj object){//takes empty brep object and filles vertex info
     //assume first view is the front (xy) plane
-    struct Vertex_2d* xy=proj.projections[0].vertexList;
-    struct Vertex_2d* yz=proj.projections[1].vertexList;
-    struct Vertex_2d* xz=proj.projections[2].vertexList;
+    Vertex_2d* xy=proj.projections[0].vertexList;
+    Vertex_2d* yz=proj.projections[1].vertexList;
+    Vertex_2d* xz=proj.projections[2].vertexList;
 
     int viewed_xy[proj.projections[0].vertexNum];
     memset(viewed_xy, -1, proj.projections[0].vertexNum * sizeof(int));
@@ -68,8 +68,8 @@ int *ortho_vertexes(struct Orthograpic_set proj, struct brepObj object){//takes 
     memset(viewed_xz, -1, proj.projections[2].vertexNum * sizeof(int));
 //the viewed_ will hold bools which keep track of whether the corresponding 2d verted
 //(same index in 2d graph) has been accounted for or not.
-    struct Vertex_3d list[proj.projections[0].vertexNum*proj.projections[1].vertexNum];// how large should this be?
-    struct Vertex_2d* reference[proj.projections[0].vertexNum*proj.projections[1].vertexNum][3];
+    Vertex_3d list[proj.projections[0].vertexNum*proj.projections[1].vertexNum];// how large should this be?
+    Vertex_2d* reference[proj.projections[0].vertexNum*proj.projections[1].vertexNum][3];
     
     int temp1[100];
     int temp2[100];
@@ -115,7 +115,7 @@ int *ortho_vertexes(struct Orthograpic_set proj, struct brepObj object){//takes 
     return reference;
 }
 
-int edgeExists(struct Vertex_2d v1,struct Vertex_2d v2) {
+int edgeExists(Vertex_2d v1,Vertex_2d v2) {
     for (int i=0;i<v1.edgesNum;i++){
         if (v1.edgeList[i].vertices[0]==&v2 || v1.edgeList[i].vertices[1]==&v2){
             return 1;
@@ -124,15 +124,15 @@ int edgeExists(struct Vertex_2d v1,struct Vertex_2d v2) {
     return 0;
 }
 
-void ortho_edges (struct brepObj object,struct Orthograpic_set proj,struct Vertex_2d** reference){
+void ortho_edges (brepObj object,Orthograpic_set proj,Vertex_2d** reference){
     //issue: how to refer back to 2d points once we have the 2d set? make a list and return in 
     //make a list L such that L[i] countaions 3 pointers corresponding to 2d points of 3d point i? 
     int edgeNum=0;
-    struct Edge_3d list[object.vertexNum*object.vertexNum];
+    Edge_3d list[object.vertexNum*object.vertexNum];
     for (int i=0;i<object.vertexNum;i++){
         for (int j=i;j<object.vertexNum;j++){
             if (edgeExists(reference[i][0],reference[j][0]) && edgeExists(reference[i][1],reference[j][1]) && edgeExists(reference[i][2],reference[j][2])){
-                struct Edge_3d edge;
+                Edge_3d edge;
                 edge.vertices[0]=&(object.vertexList[i]);
                 edge.vertices[1]=&(object.vertexList[j]);
                 list[edgeNum]=edge;
