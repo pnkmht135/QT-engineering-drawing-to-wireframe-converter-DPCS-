@@ -11,7 +11,7 @@ struct Vertex_3d {
 struct Edge_3d {
     struct Vertex_3d* vertices[2]; //list of 2 vertex pointers
 
-    struct Loop loops[2]; //Every edge will be associaged with 2 loops/faces
+    struct Loop* loops[2]; //Every edge will be associaged with 2 loops/faces
     
     struct brepObj* object;
 };
