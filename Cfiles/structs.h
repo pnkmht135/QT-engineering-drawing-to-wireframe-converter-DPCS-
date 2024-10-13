@@ -6,7 +6,15 @@ extern "C" { //SO THAT C++ CAN ALSO USE THE STRUCTS
 #endif
     
 
-typedef struct{
+// Forward declarations
+typedef struct Edge_3d Edge_3d;
+typedef struct Loop Loop;
+typedef struct Face Face;
+typedef struct Edge_2d Edge_2d;
+typedef struct Graph Graph;
+typedef struct brepObj brepObj;
+
+typedef struct {
     float coords[3];
 
     int edgesNum; //how many edges is the vertex associated with
@@ -15,15 +23,17 @@ typedef struct{
     brepObj *object;
 }Vertex_3d;
 
-typedef struct {
-    Vertex_3d *vertices[2]; //list of 2 vertex pointers
+typedef struct Edge_3d{
+    Vertex_3d *vertices[2]; //list of 2 vertex pointers 
 
     Loop *loops[2]; //Every edge will be associaged with 2 loops/faces
-    
-    brepObj *object;
-}Edge_3d;
+    int loopNum; //Used to check edge validity 
 
-typedef struct {
+    brepObj *object;
+}Edge_3d; //error structs.h:33:2: Typedef redefinition with different types ('struct Edge_3d' vs 'struct Edge_3d')
+
+
+typedef struct Loop{
     int counterclock; //boolean identifer, will either be 1 or 0
     int size;
     Edge_3d *edgeList;
@@ -34,14 +44,14 @@ typedef struct {
     struct brepObj* object;
 }Loop;
 
-typedef struct {
+typedef struct Face{
     int size;
     struct Loop *list;
 
     struct brepObj *object;
 }Face;
 
-typedef struct {
+typedef struct brepObj{
     int vertexNum;
     Vertex_3d *vertexList;
 
@@ -64,7 +74,7 @@ typedef struct {
     struct Graph *graph;
 }Vertex_2d;
 
-typedef struct{
+typedef struct Edge_2d{
     Vertex_2d *vertices[2]; //list of 2 vertex pointers
 
     int dotted; //is the edge/segment dotted or not
@@ -74,7 +84,7 @@ typedef struct{
     struct Graph *graph;
 }Edge_2d ;
 
-typedef struct {
+typedef struct Graph{
     int vertexNum;
     Vertex_2d *vertexList;
 
@@ -130,4 +140,5 @@ typedef struct{
 #ifdef __cplusplus
 }
 #endif
+
 #endif

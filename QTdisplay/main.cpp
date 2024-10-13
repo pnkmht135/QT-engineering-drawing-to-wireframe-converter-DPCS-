@@ -1,5 +1,6 @@
 #include "mainwindow.h"
-
+#include "../Cfiles/structs.h"
+#include "../Cfiles/buildBREP.h"
 #include <QApplication>
 #include <QLocale>
 #include <QTranslator>

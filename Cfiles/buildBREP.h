@@ -5,7 +5,17 @@
 extern "C" {
 #endif
 
+Vertex_2d *ortho_vertexes(Orthograpic_set proj,brepObj object){//takes empty brep object and filles vertex info
+}
 
+int edgeExists(Vertex_2d v1,Vertex_2d v2) {
+}
+
+void ortho_edges (brepObj object,Orthograpic_set proj,Vertex_2d** reference){
+}
+
+int areEdgesCoplanar(Edge_3d line1, Edge_3d line2, Edge_3d line3) {
+}
 
 #ifdef __cplusplus
 }

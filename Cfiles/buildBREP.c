@@ -5,60 +5,60 @@
 #include "structs.h"
 #endif
 
-void makeBREP_1(CorrospondingGraph_set proj){
-// This function uses 2 projections, where all point correspondences are given
-    if (!(proj.projections[0].vertexNum==proj.projections[1].vertexNum && proj.projections[2].vertexNum==proj.projections[1].vertexNum)){
-        printf("Incomplete point descriptions given.");
-        return;
-    }
+// void makeBREP_1(CorrospondingGraph_set proj){
+// // This function uses 2 projections, where all point correspondences are given
+//     if (!(proj.projections[0].vertexNum==proj.projections[1].vertexNum && proj.projections[2].vertexNum==proj.projections[1].vertexNum)){
+//         printf("Incomplete point descriptions given.");
+//         return;
+//     }
 
-    int vertices=proj.projections[0].vertexNum;
-    //for now assuming that all points given in each view
+//     int vertices=proj.projections[0].vertexNum;
+//     //for now assuming that all points given in each view
 
-    Vertex_2d* deltx_set=proj.projections[0].vertexList;
-    Vertex_2d* deltx_set1=proj.projections[1].vertexList;
-    Vertex_2d* deltx_set2=proj.projections[2].vertexList;
+//     Vertex_2d* deltx_set=proj.projections[0].vertexList;
+//     Vertex_2d* deltx_set1=proj.projections[1].vertexList;
+//     Vertex_2d* deltx_set2=proj.projections[2].vertexList;
 
-    float eset[3][3][2]; //view, e, e coord
-    for (int i=0;i<3;i++){ //i corresponds to the view
-        for (int j=0;j<2;j++){
-        eset[i][0][j]=proj.X1[i].coords[j]-proj.X0[i].coords[j];
-        eset[i][1][j]=proj.X2[i].coords[j]-proj.X0[i].coords[j];
-        eset[i][2][j]=proj.X3[i].coords[j]-proj.X0[i].coords[j];
-        }
-    }
-    // there is a cleaner way of writing this 
-    float scalar_set[vertices][3];
-    // wait all point correspondences are needed.... brub
-    Vertex_3d deltX_3d[vertices];
-    for (int i=0;i<vertices;i++){//has correspondeces in deltx_set[i],deltx_setd[i],deltx_setdd[i]
-        float a=eset[0][2][0]-(eset[0][2][1]*eset[0][1][0])/eset[0][1][1];
-        float b=deltx_set[i].coords[1]*eset[0][1][0]/eset[0][1][1]-deltx_set[i].coords[0];
-        float c=eset[0][0][0]-eset[0][0][1]*eset[0][1][0]/eset[0][1][1];
-        float d=deltx_set1[i].coords[1]*eset[1][1][0]/eset[1][1][1]-deltx_set1[i].coords[0];
-        float e=eset[1][0][0]-eset[1][0][1]*eset[1][1][0]/eset[1][1][1];
+//     float eset[3][3][2]; //view, e, e coord
+//     for (int i=0;i<3;i++){ //i corresponds to the view
+//         for (int j=0;j<2;j++){
+//         eset[i][0][j]=proj.X1[i].coords[j]-proj.X0[i].coords[j];
+//         eset[i][1][j]=proj.X2[i].coords[j]-proj.X0[i].coords[j];
+//         eset[i][2][j]=proj.X3[i].coords[j]-proj.X0[i].coords[j];
+//         }
+//     }
+//     // there is a cleaner way of writing this 
+//     float scalar_set[vertices][3];
+//     // wait all point correspondences are needed.... brub
+//     Vertex_3d deltX_3d[vertices];
+//     for (int i=0;i<vertices;i++){//has correspondeces in deltx_set[i],deltx_setd[i],deltx_setdd[i]
+//         float a=eset[0][2][0]-(eset[0][2][1]*eset[0][1][0])/eset[0][1][1];
+//         float b=deltx_set[i].coords[1]*eset[0][1][0]/eset[0][1][1]-deltx_set[i].coords[0];
+//         float c=eset[0][0][0]-eset[0][0][1]*eset[0][1][0]/eset[0][1][1];
+//         float d=deltx_set1[i].coords[1]*eset[1][1][0]/eset[1][1][1]-deltx_set1[i].coords[0];
+//         float e=eset[1][0][0]-eset[1][0][1]*eset[1][1][0]/eset[1][1][1];
 
-// alpha i (3d x coordinate)
-        deltX_3d[i].coords[0]=-(b-a*d)/(c-e*a); //alpha i
-// gamma i (3d z coordinate)
-        deltX_3d[i].coords[2]=(-c*deltX_3d[i].coords[0]-b)/a; //gamma i
-// beta i (3d y coordinate)
-        deltX_3d[i].coords[1]=(deltx_set[i].coords[0]-deltX_3d[i].coords[0]*eset[0][0][0]-deltX_3d[i].coords[2]*eset[0][2][0])/eset[0][1][0]; //beta i    
-    }   
+// // alpha i (3d x coordinate)
+//         deltX_3d[i].coords[0]=-(b-a*d)/(c-e*a); //alpha i
+// // gamma i (3d z coordinate)
+//         deltX_3d[i].coords[2]=(-c*deltX_3d[i].coords[0]-b)/a; //gamma i
+// // beta i (3d y coordinate)
+//         deltX_3d[i].coords[1]=(deltx_set[i].coords[0]-deltX_3d[i].coords[0]*eset[0][0][0]-deltX_3d[i].coords[2]*eset[0][2][0])/eset[0][1][0]; //beta i    
+//     }   
 
-    brepObj object;
-    object.vertexNum=vertices;
-    object.vertexList=deltX_3d;
+//     brepObj object;
+//     object.vertexNum=vertices;
+//     object.vertexList=deltX_3d;
 
-    // ADD EDGES AND FACES LATER
+//     // ADD EDGES AND FACES LATER
     
-}
+// }
 
-int *ortho_vertexes(Orthograpic_set proj,brepObj object){//takes empty brep object and filles vertex info
+Vertex_2d *ortho_vertexes(Orthograpic_set proj,brepObj object){//takes empty brep object and filles vertex info
     //assume first view is the front (xy) plane
-    Vertex_2d* xy=proj.projections[0].vertexList;
-    Vertex_2d* yz=proj.projections[1].vertexList;
-    Vertex_2d* xz=proj.projections[2].vertexList;
+    Vertex_2d *xy=proj.projections[0].vertexList;
+    Vertex_2d *yz=proj.projections[1].vertexList;
+    Vertex_2d *xz=proj.projections[2].vertexList;
 
     int viewed_xy[proj.projections[0].vertexNum];
     memset(viewed_xy, -1, proj.projections[0].vertexNum * sizeof(int));
@@ -116,6 +116,9 @@ int *ortho_vertexes(Orthograpic_set proj,brepObj object){//takes empty brep obje
 }
 
 int edgeExists(Vertex_2d v1,Vertex_2d v2) {
+    if (v1.coords[0] == v2.coords[0] && v1.coords[1] == v2.coords[1]){
+        return 1;
+    }
     for (int i=0;i<v1.edgesNum;i++){
         if (v1.edgeList[i].vertices[0]==&v2 || v1.edgeList[i].vertices[1]==&v2){
             return 1;
@@ -133,6 +136,8 @@ void ortho_edges (brepObj object,Orthograpic_set proj,Vertex_2d** reference){
         for (int j=i;j<object.vertexNum;j++){
             if (edgeExists(reference[i][0],reference[j][0]) && edgeExists(reference[i][1],reference[j][1]) && edgeExists(reference[i][2],reference[j][2])){
                 Edge_3d edge;
+                edge.loops[0]=NULL;
+                edge.loops[1]=NULL;
                 edge.vertices[0]=&(object.vertexList[i]);
                 edge.vertices[1]=&(object.vertexList[j]);
                 list[edgeNum]=edge;
@@ -143,7 +148,42 @@ void ortho_edges (brepObj object,Orthograpic_set proj,Vertex_2d** reference){
      }
      object.edgeNum=edgeNum;
      object.edgeList=list;
+     free(reference);//is this the working?
      return;
 }//Need to account for the edge cases where a continous edge appears to 
 // be non-continous when an vertex projects on top of it
+
+int areEdgesCoplanar(Edge_3d line1, Edge_3d line2, Edge_3d line3) {
+    // Calculate direction vectors
+    float d1[] = {line1.vertices[1]->coords[0] - line1.vertices[0]->coords[0], line1.vertices[1]->coords[1] - line1.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line1.vertices[2]->coords[2]};
+    float d2[] = {line2.vertices[1]->coords[0] - line2.vertices[0]->coords[0], line2.vertices[1]->coords[1] - line2.vertices[0]->coords[1], line2.vertices[1]->coords[0] - line2.vertices[2]->coords[2]};
+    float d3[] = {line3.vertices[1]->coords[0] - line3.vertices[0]->coords[0], line3.vertices[1]->coords[1] - line3.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line3.vertices[2]->coords[2]};
+    // Point d2 = {line2.end.x - line2.start.x, line2.end.y - line2.start.y, line2.end.z - line2.start.z};
+    // Point d3 = {line3.end.x - line3.start.x, line3.end.y - line3.start.y, line3.end.z - line3.start.z};
+
+    // Vector from line1.start to line2.start
+    // float vAC[] = {line2.start.x - line1.start.x, line2.start.y - line1.start.y, line2.start.z - line1.start.z};
+    float vAC[] = {line2.vertices[0]->coords[0] - line1.vertices[0]->coords[0], line2.vertices[0]->coords[1] - line1.vertices[0]->coords[1], line2.vertices[0]->coords[0] - line1.vertices[2]->coords[2]};
+
+    // Calculate the scalar triple product (determinant)
+    float volume = d1[0] * (d2[1] * vAC[2] - d2[2] * vAC[1]) -
+                   d1[1] * (d2[0] * vAC[2] - d2[2] * vAC[0]) +
+                   d1[2] * (d2[0] * vAC[1] - d2[1] * vAC[0]);
+
+    return volume == 0; // 1 if coplanar, 0 otherwise
+}
+
+// Loop *potential_loops(brepObj object,Orthograpic_set proj){ //Do BFS to find loops, only take coplanar loops, use loopnum to see which edgea already explored
+//     for (int i=0;i<object.edgeNum;i++){
+        
+//     }
+// }
+
+// Loop *real_loops(brepObj object,Orthograpic_set proj){
+//     for (int i=0;i<object.edgeNum;i++){
+//         if (object.edgeList[i].loops[1]!=NULL){
+            
+//         }
+//     }
+// }
 
