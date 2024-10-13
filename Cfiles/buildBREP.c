@@ -73,17 +73,25 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
     return reference;
 }
 
-int edgeExists(Vertex_2d v1,Vertex_2d v2) {
+int vertexEqual (Vertex_2d v1,Vertex_2d v2){
     if (v1.coords[0] == v2.coords[0] && v1.coords[1] == v2.coords[1]){
         return 1;
     }
+    return 0;
+}
+
+int edgeExists(Vertex_2d v1,Vertex_2d v2) {
+    if (vertexEqual(v1,v2)==1){
+        return 1;
+    }
     for (int i=0;i<v1.edgesNum;i++){
-        if (v1.edgeList[i].vertices[0]==&v2 || v1.edgeList[i].vertices[1]==&v2){
+        if (vertexEqual(v2,*v1.edgeList[i].vertices[0])||vertexEqual(v2,*v1.edgeList[i].vertices[1])){
+        // if (v1.edgeList[i].vertices[0]==&v2 || v1.edgeList[i].vertices[1]==&v2){
             return 1;
         }
     }
     return 0;
-}
+}//edit, this needs to take in ortho set and use that?
 
 void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
     int edgeNum=0;
@@ -91,7 +99,10 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
     Edge_3d *list = (Edge_3d *)malloc(sizeof(Edge_3d) * (maxEdges));
     for (int i=0;i<object->vertexNum;i++){
         for (int j=i;j<object->vertexNum;j++){
-            if (edgeExists(*reference[i][0],*reference[j][0])==1 && edgeExists(*reference[i][1],*reference[j][1])==1 && edgeExists(*reference[i][2],*reference[j][2])==1){
+            if (edgeExists(*reference[i][0], *reference[j][0]) == 1 &&
+                edgeExists(*reference[i][1], *reference[j][1]) == 1 &&
+                edgeExists(*reference[i][2], *reference[j][2]) == 1){
+        //incorrect logic, reference is not right?????
                 Edge_3d edge;
                 edge.loops[0]=NULL;
                 edge.loops[1]=NULL;

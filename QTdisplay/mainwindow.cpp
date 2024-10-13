@@ -65,14 +65,14 @@ MainWindow::MainWindow(QWidget *parent)
         qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
     }
     Vertex_2d*** ref=ortho_vertexes(set,&(this->object));
-    // for (int i = 0; i < object.vertexNum; i++) {
-        // qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
-    // }
+    for (int i = 0; i < object.vertexNum; i++) {
+        qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
+    }
     qDebug() << "Object vertex count:" << this->object.vertexNum;
     ortho_edges(&(this->object),set,ref);
-    // for (int i = 0; i < object.vertexNum; i++) {
-        // qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
-    // }
+    for (int i = 0; i < object.edgeNum; i++) {
+        qDebug() << "Edge" << i << ": (" << object.edgeList[i].vertices[0]->coords[0] << object.edgeList[i].vertices[0]->coords[1] << object.edgeList[i].vertices[0]->coords[2] << ") (" << object.edgeList[i].vertices[1]->coords[0] << object.edgeList[i].vertices[1]->coords[1] << object.edgeList[i].vertices[1]->coords[2] ;
+    }
     qDebug() << "Object edge count:" << this->object.edgeNum;
     this->update();
 }
@@ -89,15 +89,15 @@ void MainWindow::paintEvent(QPaintEvent *event)
         Vertex_3d* vStart = edge.vertices[0];
         Vertex_3d* vEnd = edge.vertices[1];
 
-        QPoint startPoint(400 * vStart->coords[0], 400 * vStart->coords[1]);
-        QPoint endPoint(400 * vEnd->coords[0], 400 * vEnd->coords[1]);
+        QPoint startPoint(400 * (vStart->coords[0]+vStart->coords[2]*0.5), 400 * (vStart->coords[1]+vStart->coords[2]*0.5));
+        QPoint endPoint(400 * (vEnd->coords[0]+vEnd->coords[2]*0.5), 400 * (vEnd->coords[1]+vEnd->coords[2]*0.5));
 
         qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
 
         painter.drawLine(startPoint, endPoint);
     }
 
-    // painter.drawLine(10, 10, 100, 100); // Test line
+    painter.drawLine(10, 10, 100, 100); // Test line
 }
 
 
