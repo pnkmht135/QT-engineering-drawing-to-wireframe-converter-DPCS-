@@ -3,6 +3,7 @@
 #include "../Cfiles/structs.h"
 #include "../Cfiles/buildBREP.h"
 #include <QPainter>
+#include <qpoint.h>
 #include <QPaintEvent>
 #include <stdlib.h>
 
@@ -54,12 +55,26 @@ MainWindow::MainWindow(QWidget *parent)
     G1.vertexList=vlist;
     G1.edgeList=elist;
     Orthograpic_set set={{G1,G1,G1}};
-    brepObj object;
 
-    Vertex_2d*** ref=ortho_vertexes(set,&object);
-    qDebug() << "Object vertex count:" << object.vertexNum;
-    ortho_edges(&object,set,ref);
-    qDebug() << "Object edge count:" << object.edgeNum;
+    this->object.vertexList = nullptr; // or initialize to a valid list
+    this->object.edgeList = nullptr; // or initialize to a valid list
+    this->object.vertexNum = 0; // Initialize to zero
+    this->object.edgeNum = 0; // Initialize to zero
+
+    for (int i = 0; i < this->object.vertexNum; i++) {
+        qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
+    }
+    Vertex_2d*** ref=ortho_vertexes(set,&(this->object));
+    // for (int i = 0; i < object.vertexNum; i++) {
+        // qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
+    // }
+    qDebug() << "Object vertex count:" << this->object.vertexNum;
+    ortho_edges(&(this->object),set,ref);
+    // for (int i = 0; i < object.vertexNum; i++) {
+        // qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
+    // }
+    qDebug() << "Object edge count:" << this->object.edgeNum;
+    this->update();
 }
 
 void MainWindow::paintEvent(QPaintEvent *event)
@@ -67,22 +82,24 @@ void MainWindow::paintEvent(QPaintEvent *event)
     QPainter painter(this);
     painter.setPen(QPen(Qt::black, 3)); // Set pen color and width
 
-    // Assuming 'object' has a member that stores edges
-    // for (int i = 0; i < object.edgeNum; i++) {
-    for (int i = 0; i < 4; i++) {
-        Edge_3d edge = object.edgeList[i]; //CHANGE TO USE THE WEAK CONVERSUIN
-        // Assuming each edge has two vertices
+    qDebug() << "Paint event triggered";
+    qDebug() << "Number of edges:" << object.edgeNum;
+    for (int i = 0; i < object.edgeNum; i++) {
+        Edge_3d edge = object.edgeList[i];
         Vertex_3d* vStart = edge.vertices[0];
         Vertex_3d* vEnd = edge.vertices[1];
 
-        // Convert the 2D coordinates to QPoint for drawing
-        QPoint startPoint(300* vStart->coords[0] , 300*vStart->coords[1]);
-        QPoint endPoint(300* vEnd->coords[0], 300* vEnd->coords[1] );
+        QPoint startPoint(400 * vStart->coords[0], 400 * vStart->coords[1]);
+        QPoint endPoint(400 * vEnd->coords[0], 400 * vEnd->coords[1]);
 
-        painter.drawLine(startPoint, endPoint); // Draw the line for the edge
+        qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
+
+        painter.drawLine(startPoint, endPoint);
     }
-    painter.drawLine(10, 10, 100, 100);
+
+    // painter.drawLine(10, 10, 100, 100); // Test line
 }
+
 
 
 MainWindow::~MainWindow()
