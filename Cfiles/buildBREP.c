@@ -6,7 +6,7 @@
 #ifndef _STRUCTS_
 #endif
 
-Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj object){//takes empty brep object and filles vertex info
+Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty brep object and filles vertex info
     //assume first view is the front (xy) plane
     Vertex_2d *xy=proj.projections[0].vertexList;
     Vertex_2d *yz=proj.projections[1].vertexList;
@@ -68,8 +68,8 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj object){//takes empty b
             }
         }
     }
-    object.vertexList=list;
-    object.vertexNum=vertNum3d;
+    object->vertexList=list;
+    object->vertexNum=vertNum3d;
 
     return reference;
 }
@@ -86,27 +86,30 @@ int edgeExists(Vertex_2d v1,Vertex_2d v2) {
     return 0;
 }
 
-void ortho_edges (brepObj object,Orthograpic_set proj,Vertex_2d*** reference){
+void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
     //issue: how to refer back to 2d points once we have the 2d set? make a list and return in 
     //make a list L such that L[i] countaions 3 pointers corresponding to 2d points of 3d point i? 
     int edgeNum=0;
-    Edge_3d list[object.vertexNum*object.vertexNum];
-    for (int i=0;i<object.vertexNum;i++){
-        for (int j=i;j<object.vertexNum;j++){
+    Edge_3d *list = (Edge_3d *)malloc(sizeof(Edge_3d) * (object->vertexNum * object->vertexNum));
+    // printf("ssssssssssss %d",object->vertexNum);
+    for (int i=0;i<object->vertexNum;i++){
+        for (int j=i;j<object->vertexNum;j++){
             if (edgeExists(*reference[i][0],*reference[j][0])==1 && edgeExists(*reference[i][1],*reference[j][1])==1 && edgeExists(*reference[i][2],*reference[j][2])==1){
                 Edge_3d edge;
                 edge.loops[0]=NULL;
                 edge.loops[1]=NULL;
-                edge.vertices[0]=&(object.vertexList[i]);
-                edge.vertices[1]=&(object.vertexList[j]);
-                list[edgeNum]=edge;
+                edge.vertices[0]=&(object->vertexList[i]);
+                edge.vertices[1]=&(object->vertexList[j]);
+                list[edgeNum]=edge;//segfault
+                printf("%d",edgeNum);
                 edgeNum+=1;
     //create 3d edge iff they have all orthographic projections have edge
             }
         }
      }
-     object.edgeNum=edgeNum;
-     object.edgeList=list;
+     object->edgeNum=edgeNum;//issiue
+
+     object->edgeList=list;
      free(reference);
      return;
 }//Need to account for the edge cases where a continous edge appears to 

@@ -4,13 +4,13 @@
 #include "../Cfiles/buildBREP.h"
 #include <QPainter>
 #include <QPaintEvent>
+#include <stdlib.h>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-
 //example BREP object maker:
     Graph G1;
     G1.vertexNum=4;
@@ -31,9 +31,14 @@ MainWindow::MainWindow(QWidget *parent)
     v4.coords[1]=1;
     v4.edgesNum=2;
 
+    v1.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 2); // Assuming max 2 edges for simplicity
+    v2.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 2);
+    v3.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 2);
+    v4.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 2);
+
     Edge_2d e1={{&v1,&v2},0,&G1};
     v1.edgeList[0]=e1;
-    v2.edgeList[0]=e1;
+    v2.edgeList[0]=e1;//Segmantation falut
     Edge_2d e2={{&v1,&v3},0,&G1};
     v1.edgeList[1]=e2;
     v3.edgeList[0]=e1;
@@ -51,17 +56,34 @@ MainWindow::MainWindow(QWidget *parent)
     Orthograpic_set set={{G1,G1,G1}};
     brepObj object;
 
-    Vertex_2d*** ref=ortho_vertexes(set,object);
-    ortho_edges(object,set,ref);
+    Vertex_2d*** ref=ortho_vertexes(set,&object);
+    qDebug() << "Object vertex count:" << object.vertexNum;
+    ortho_edges(&object,set,ref);
+    qDebug() << "Object edge count:" << object.edgeNum;
 }
 
 void MainWindow::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
-
     painter.setPen(QPen(Qt::black, 3)); // Set pen color and width
-    painter.drawLine(m_point1, m_point2); // Draw the line between the two points
+
+    // Assuming 'object' has a member that stores edges
+    // for (int i = 0; i < object.edgeNum; i++) {
+    for (int i = 0; i < 4; i++) {
+        Edge_3d edge = object.edgeList[i]; //CHANGE TO USE THE WEAK CONVERSUIN
+        // Assuming each edge has two vertices
+        Vertex_3d* vStart = edge.vertices[0];
+        Vertex_3d* vEnd = edge.vertices[1];
+
+        // Convert the 2D coordinates to QPoint for drawing
+        QPoint startPoint(300* vStart->coords[0] , 300*vStart->coords[1]);
+        QPoint endPoint(300* vEnd->coords[0], 300* vEnd->coords[1] );
+
+        painter.drawLine(startPoint, endPoint); // Draw the line for the edge
+    }
+    painter.drawLine(10, 10, 100, 100);
 }
+
 
 MainWindow::~MainWindow()
 {

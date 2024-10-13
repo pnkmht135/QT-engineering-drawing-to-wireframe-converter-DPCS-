@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QPoint>
+#include "../Cfiles/structs.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -21,8 +22,7 @@ protected:
 
 private:
     Ui::MainWindow *ui;
-    QPoint m_point1; // First point
-    QPoint m_point2; // Second point
+    brepObj object; // Declare object as a member variable
 };
 
 #endif // MAINWINDOW_H
