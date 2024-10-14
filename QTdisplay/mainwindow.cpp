@@ -38,8 +38,9 @@ MainWindow::MainWindow(QWidget *parent)
     v4.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 2);
 
     Edge_2d e1={{&v1,&v2},0,&G1};
+    Edge_2d e1_copy=e1;
     v1.edgeList[0]=e1;
-    v2.edgeList[0]=e1;//Segmantation falut
+    v2.edgeList[0]=e1_copy;
     Edge_2d e2={{&v1,&v3},0,&G1};
     v1.edgeList[1]=e2;
     v3.edgeList[0]=e1;
@@ -52,8 +53,11 @@ MainWindow::MainWindow(QWidget *parent)
 
     Vertex_2d vlist[4]={v1,v2,v3,v4};
     Edge_2d elist[4]={e1,e2,e3,e4};
-    G1.vertexList=vlist;
-    G1.edgeList=elist;
+    G1.vertexList = (Vertex_2d*)malloc(sizeof(Vertex_2d) * 4);
+    memcpy(G1.vertexList, vlist, sizeof(Vertex_2d) * 4);
+
+    G1.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 4);
+    memcpy(G1.edgeList, elist, sizeof(Edge_2d) * 4);
     Orthograpic_set set={{G1,G1,G1}};
 
     this->object.vertexList = nullptr; // or initialize to a valid list
