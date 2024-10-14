@@ -37,17 +37,17 @@ MainWindow::MainWindow(QWidget *parent)
     v3.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 2);
     v4.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * 2);
 
-    Edge_2d e1={{&v1,&v2},0,&G1};
+    Edge_2d e1={{v1,v2},0,&G1};
     Edge_2d e1_copy=e1;
     v1.edgeList[0]=e1;
     v2.edgeList[0]=e1_copy;
-    Edge_2d e2={{&v1,&v3},0,&G1};
+    Edge_2d e2={{v1,v3},0,&G1};
     v1.edgeList[1]=e2;
     v3.edgeList[0]=e2;
-    Edge_2d e3={{&v2,&v4},0,&G1};
+    Edge_2d e3={{v2,v4},0,&G1};
     v2.edgeList[1]=e3;
     v4.edgeList[0]=e3;
-    Edge_2d e4={{&v3,&v4},0,&G1};
+    Edge_2d e4={{v3,v4},0,&G1};
     v4.edgeList[0]=e4;
     v3.edgeList[1]=e4;
 

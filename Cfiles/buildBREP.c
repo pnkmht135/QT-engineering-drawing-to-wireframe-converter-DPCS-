@@ -11,13 +11,8 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
     Vertex_2d *xy=proj.projections[0].vertexList;
     Vertex_2d *yz=proj.projections[1].vertexList;
     Vertex_2d *xz=proj.projections[2].vertexList;
+    int maxEdges=(proj.projections[0].vertexNum * proj.projections[1].vertexNum * proj.projections[2].vertexNum);
 
-    int viewed_xy[proj.projections[0].vertexNum];
-    memset(viewed_xy, -1, proj.projections[0].vertexNum * sizeof(int));
-    int viewed_yz[proj.projections[1].vertexNum];
-    memset(viewed_yz, -1, proj.projections[1].vertexNum * sizeof(int));
-    int viewed_xz[proj.projections[2].vertexNum];
-    memset(viewed_xz, -1, proj.projections[2].vertexNum * sizeof(int));
 //the viewed_ will hold bools which keep track of whether the corresponding 2d verted
 //(same index in 2d graph) has been accounted for or not.
     Vertex_3d *list = (Vertex_3d*)malloc(sizeof(Vertex_3d) * (proj.projections[0].vertexNum * proj.projections[1].vertexNum));// how large should this be?
@@ -34,7 +29,6 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
     int *temp2 = (int *)malloc(sizeof(int) * 100);
     int vertNum3d=0;
     for (int i=0;i<proj.projections[0].vertexNum;i++){//loop through vertexes of xy view (front)
-        viewed_xy[i]=1;//mark this index as viewed
         int n=0;
         int m=0;
         int x=xy[i].coords[0];//x coords of the point
@@ -57,7 +51,8 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
             for(int k=0;k<m;k++){ //loop though points of interest in the xz plane
                 if (yz[temp1[j]].coords[1]==xz[temp2[k]].coords[1]){ //If the z coordinate is the same
     //store the coordinates into list
-                    list[vertNum3d].coords[0]=x;
+                    list[vertNum3d].edgeList=(Edge_3d*)malloc(sizeof(Edge_3d)*maxEdges);
+                    list[vertNum3d].coords[0]=x;//Malloc the edgelist?
                     list[vertNum3d].coords[1]=y;
                     list[vertNum3d].coords[2]=yz[temp1[j]].coords[1];
     // store corresponding graph points for future reference when creating 3d edges
@@ -88,11 +83,11 @@ int vertexEqual (Vertex_2d v1,Vertex_2d v2){
 
 int edgeExists(Vertex_2d v1,Vertex_2d v2) {
     for (int i=0;i<v1.edgesNum;i++){
-        // printf("v1: edgesNum=%d, edgeList[i]=%d\n, i=%d", v1.edgeList[i].vertices[0], v1.edgeList,i);
+        printf("v1: edgesNum=%d, edgeList[i]=%d %d, i=%d\n", v1.edgesNum, v1.edgeList[i].vertices[1].coords[0],v1.edgeList[i].vertices[1].coords[1],i);
         if (v1.edgeList && i < v1.edgesNum){
-        if (vertexEqual(v2,*(v1.edgeList[i].vertices[0]))||vertexEqual(v2,*(v1.edgeList[i].vertices[1]))){//seg fault
+        if (vertexEqual(v2,(v1.edgeList[i].vertices[0]))||vertexEqual(v2,(v1.edgeList[i].vertices[1]))){//seg fault
             return 1;
-        }}
+        }}//make sure edgelist.vertices is malloced to get rid of
     }
     return 0;
 }//edit, this needs to take in ortho set and use that?
@@ -137,6 +132,8 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
     Vertex_2d xy1;
     Vertex_2d yz1;
     Vertex_2d xz1;
+    Vertex_2d* pList;
+    Vertex_2d* compList;
     for (int i=0;i<object->vertexNum;i++){
         //TRY HAVE BREP OBJECT HAVE OTHROSET AS PART OF IT?????
         Vertex_2d* pList=find_Projectios(proj,object->vertexList[i]);
@@ -158,8 +155,9 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
                 } else {
                 printf("Warning: Max edges exceeded\n");}
             }
+            free(compList);
             // //create 3d edge iff they have all orthographic projections have edge
-        }
+        }free(pList);
     }
     // for (int i=0;i<object->vertexNum;i++){//loop throught the 3d vertexes
     //     for (int j=i;j<object->vertexNum;j++){//check against all other edges

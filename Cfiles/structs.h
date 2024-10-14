@@ -24,7 +24,7 @@ typedef struct {
 }Vertex_3d;
 
 typedef struct Edge_3d{
-    Vertex_3d *vertices[2]; //list of 2 vertex pointers 
+    Vertex_3d *vertices[2]; //list of 2 vertex pointers
 
     Loop *loops[2]; //Every edge will be associaged with 2 loops/faces
     int loopNum; //Used to check edge validity 
@@ -75,7 +75,7 @@ typedef struct {
 }Vertex_2d;
 
 typedef struct Edge_2d{
-    Vertex_2d *vertices[2]; //list of 2 vertex pointers
+    Vertex_2d vertices[2]; //list of 2 vertex pointers
 
     int dotted; //is the edge/segment dotted or not
 // change so that it has dotted segment info so that it can store
