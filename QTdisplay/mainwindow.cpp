@@ -43,10 +43,10 @@ MainWindow::MainWindow(QWidget *parent)
     v2.edgeList[0]=e1_copy;
     Edge_2d e2={{&v1,&v3},0,&G1};
     v1.edgeList[1]=e2;
-    v3.edgeList[0]=e1;
+    v3.edgeList[0]=e2;
     Edge_2d e3={{&v2,&v4},0,&G1};
     v2.edgeList[1]=e3;
-    v4.edgeList[0]=e1;
+    v4.edgeList[0]=e3;
     Edge_2d e4={{&v3,&v4},0,&G1};
     v4.edgeList[0]=e4;
     v3.edgeList[1]=e4;
@@ -65,9 +65,6 @@ MainWindow::MainWindow(QWidget *parent)
     this->object.vertexNum = 0; // Initialize to zero
     this->object.edgeNum = 0; // Initialize to zero
 
-    for (int i = 0; i < this->object.vertexNum; i++) {
-        qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
-    }
     Vertex_2d*** ref=ortho_vertexes(set,&(this->object));
     for (int i = 0; i < object.vertexNum; i++) {
         qDebug() << "Vertex" << i << ":" << object.vertexList[i].coords[0] << object.vertexList[i].coords[1] << object.vertexList[i].coords[2];
@@ -93,8 +90,8 @@ void MainWindow::paintEvent(QPaintEvent *event)
         Vertex_3d* vStart = edge.vertices[0];
         Vertex_3d* vEnd = edge.vertices[1];
 
-        QPoint startPoint(400 * (vStart->coords[0]+vStart->coords[2]*0.5), 400 * (vStart->coords[1]+vStart->coords[2]*0.5));
-        QPoint endPoint(400 * (vEnd->coords[0]+vEnd->coords[2]*0.5), 400 * (vEnd->coords[1]+vEnd->coords[2]*0.5));
+        QPoint startPoint(400 * (vStart->coords[0]+vStart->coords[2]*0.5), 400 * (vStart->coords[1]+vStart->coords[2]*0.25));
+        QPoint endPoint(400 * (vEnd->coords[0]+vEnd->coords[2]*0.5), 400 * (vEnd->coords[1]+vEnd->coords[2]*0.25));
 
         qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
 

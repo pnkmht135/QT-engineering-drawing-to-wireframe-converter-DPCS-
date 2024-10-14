@@ -30,8 +30,8 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
 
 
 
-    int temp1[100];
-    int temp2[100];
+    int *temp1 = (int *)malloc(sizeof(int) * 100);
+    int *temp2 = (int *)malloc(sizeof(int) * 100);
     int vertNum3d=0;
     for (int i=0;i<proj.projections[0].vertexNum;i++){//loop through vertexes of xy view (front)
         viewed_xy[i]=1;//mark this index as viewed
@@ -39,15 +39,17 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
         int m=0;
         int x=xy[i].coords[0];//x coords of the point
         int y=xy[i].coords[1];//y coords of the point
-        for (int j=0;j<proj.projections[1].vertexNum && viewed_yz[j]==-1;j++){//loop through yz elements
+        for (int j=0;j<proj.projections[1].vertexNum;j++){//loop through yz elements
             if (yz[j].coords[0]==y){ //If it has same y coord as the point in xy, we add it as an interest point
                 temp1[n]=j; //temp1[n] stores the index of the vertex of interest
+                printf("i %d",j);
                 n+=1;
             }
         }
-        for (int j=0;j<proj.projections[2].vertexNum && viewed_xz[j]==-1;j++){//loop though xz elements
+        for (int j=0;j<proj.projections[2].vertexNum;j++){//loop though xz elements
             if (xz[j].coords[0]==x){ //Ig it has the same x coord as the point in xy, we add it as a point of interest
                 temp2[m]=j; //temp2[m] stores the index of the vertex of interest
+                printf("j %d",j);
                 m+=1;
             }
         }
@@ -60,7 +62,8 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
                     list[vertNum3d].coords[2]=yz[temp1[j]].coords[1];
     // store corresponding graph points for future reference when creating 3d edges
                      if (vertNum3d < proj.projections[0].vertexNum * proj.projections[1].vertexNum) {
-                    reference[vertNum3d][0]=&xy[i]; 
+                    printf("v1:%d %d v2:%d %d v3%d %d",xy[i].coords[0],xy[i].coords[1],yz[temp1[j]].coords[0],yz[temp1[j]].coords[1],xz[temp2[k]].coords[0],xz[temp1[k]].coords[1]);
+                    reference[vertNum3d][0]=&xy[i];
                     reference[vertNum3d][1]=&yz[temp1[j]];//hmmmmm
                     reference[vertNum3d][2]=&xz[temp2[k]];//hmmmmm
                     vertNum3d+=1;}
@@ -71,7 +74,8 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
     }
     object->vertexList=list;
     object->vertexNum=vertNum3d;
-
+    free(temp1);
+    free(temp2);
     return reference;
 }
 
@@ -84,7 +88,7 @@ int vertexEqual (Vertex_2d v1,Vertex_2d v2){
 
 int edgeExists(Vertex_2d v1,Vertex_2d v2) {
     for (int i=0;i<v1.edgesNum;i++){
-        printf("v1: edgesNum=%d, edgeList=%p\n, i=%d", v1.edgesNum, v1.edgeList,i);
+        // printf("v1: edgesNum=%d, edgeList[i]=%d\n, i=%d", v1.edgeList[i].vertices[0], v1.edgeList,i);
         if (v1.edgeList && i < v1.edgesNum){
         if (vertexEqual(v2,*(v1.edgeList[i].vertices[0]))||vertexEqual(v2,*(v1.edgeList[i].vertices[1]))){//seg fault
             return 1;
@@ -93,40 +97,100 @@ int edgeExists(Vertex_2d v1,Vertex_2d v2) {
     return 0;
 }//edit, this needs to take in ortho set and use that?
 
+Vertex_2d* find_Projectios(Orthograpic_set proj,Vertex_3d point){
+    Vertex_2d xy;
+    Vertex_2d yz;
+    Vertex_2d xz;
+    for (int k=0;k<proj.projections[0].vertexNum;k++){//find tis vertex in xy plane
+        if(proj.projections[0].vertexList[k].coords[0]==point.coords[0] && proj.projections[0].vertexList[k].coords[1]==point.coords[1]){
+            xy=proj.projections[0].vertexList[k];
+            break;
+        }
+    }
+    for (int k=0;k<proj.projections[1].vertexNum;k++){//find tis vertex in yz plane
+        if(proj.projections[1].vertexList[k].coords[0]==point.coords[1] && proj.projections[1].vertexList[k].coords[1]==point.coords[2]){
+            yz=proj.projections[1].vertexList[k];
+            break;
+        }
+    }
+    for (int k=0;k<proj.projections[2].vertexNum;k++){//find tis vertex in xz plane
+        if(proj.projections[2].vertexList[k].coords[0]==point.coords[0] && proj.projections[2].vertexList[k].coords[1]==point.coords[2]){
+            xz=proj.projections[2].vertexList[k];
+            break;
+        }
+    }
+    Vertex_2d* list=(Vertex_2d*)malloc(sizeof(Vertex_2d)*3);
+    list[0]=xy;
+    list[1]=yz;
+    list[2]=xz;
+    return list;
+}
+
 void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
+    //Try do this without use of reference to at least get it working
     int edgeNum=0;
     int maxEdges=(object->vertexNum * object->vertexNum);
     Edge_3d *list = (Edge_3d *)malloc(sizeof(Edge_3d) * (maxEdges));
+    Vertex_2d xy;
+    Vertex_2d yz;
+    Vertex_2d xz;
+    Vertex_2d xy1;
+    Vertex_2d yz1;
+    Vertex_2d xz1;
     for (int i=0;i<object->vertexNum;i++){
-        for (int j=i;j<object->vertexNum;j++){
-            int exists0;
-            int exists1;
-            int exists2;
-            if (reference[i][0] && reference[j][0] &&
-                reference[i][1] && reference[j][1] &&
-                reference[i][2] && reference[j][2]) {
-                exists0 = edgeExists(*reference[i][0], *reference[j][0]);
-                exists1 = edgeExists(*reference[i][1], *reference[j][1]);
-                exists2 = edgeExists(*reference[i][2], *reference[j][2]);
-
-                printf("e1 %d, e2 %d, e3 %d \n",exists0, exists1,exists2);
-
-                if (exists0==1 && exists1==1 && exists2==1){
-                    Edge_3d edge;
-                    edge.loops[0]=NULL;
-                    edge.loops[1]=NULL;
-                    edge.vertices[0]=&(object->vertexList[i]);
-                    edge.vertices[1]=&(object->vertexList[j]);
-                    if (edgeNum < maxEdges) {
-                        list[edgeNum] = edge;
-                        edgeNum++;
-                    } else {
-                    printf("Warning: Max edges exceeded\n");}
-                }
-    //create 3d edge iff they have all orthographic projections have edge
+        //TRY HAVE BREP OBJECT HAVE OTHROSET AS PART OF IT?????
+        Vertex_2d* pList=find_Projectios(proj,object->vertexList[i]);
+        for (int j=i+1;j<object->vertexNum;j++){//check against all other edges
+            Vertex_2d* compList=find_Projectios(proj,object->vertexList[j]);
+            int exists0 = edgeExists(pList[0],compList[0]);
+            int exists1 = edgeExists(pList[1],compList[1]);
+            int exists2 = edgeExists(pList[2],compList[2]);
+            printf("Checking edges: exists0=%d, exists1=%d, exists2=%d\n", exists0, exists1, exists2);
+            if (exists0==1 && exists1==1 && exists2==1){
+                Edge_3d edge;
+                edge.loops[0]=NULL;
+                edge.loops[1]=NULL;
+                edge.vertices[0]=&(object->vertexList[i]);
+                edge.vertices[1]=&(object->vertexList[j]);
+                if (edgeNum < maxEdges) {
+                    list[edgeNum] = edge;
+                    edgeNum++;
+                } else {
+                printf("Warning: Max edges exceeded\n");}
             }
+            // //create 3d edge iff they have all orthographic projections have edge
         }
-     }
+    }
+    // for (int i=0;i<object->vertexNum;i++){//loop throught the 3d vertexes
+    //     for (int j=i;j<object->vertexNum;j++){//check against all other edges
+    //         int exists0;
+    //         int exists1;
+    //         int exists2;
+    //         if (reference[i][0] && reference[j][0] &&
+    //             reference[i][1] && reference[j][1] &&
+    //             reference[i][2] && reference[j][2]) {
+    //             exists0 = edgeExists(*reference[i][0], *reference[j][0]);
+    //             exists1 = edgeExists(*reference[i][1], *reference[j][1]);//SEGMENTATION FAULT!!!! :((((((
+    //             exists2 = edgeExists(*reference[i][2], *reference[j][2]);
+
+    //             // printf("e1 %d, e2 %d, e3 %d \n",exists0, exists1,exists2);
+
+    //             if (exists0==1 && exists1==1 && exists2==1){
+    //                 Edge_3d edge;
+    //                 edge.loops[0]=NULL;
+    //                 edge.loops[1]=NULL;
+    //                 edge.vertices[0]=&(object->vertexList[i]);
+    //                 edge.vertices[1]=&(object->vertexList[j]);
+    //                 if (edgeNum < maxEdges) {
+    //                     list[edgeNum] = edge;
+    //                     edgeNum++;
+    //                 } else {
+    //                 printf("Warning: Max edges exceeded\n");}
+    //             }
+    // //create 3d edge iff they have all orthographic projections have edge
+    //         }
+    //     }
+    //  }
      object->edgeNum=edgeNum;
 
      object->edgeList=list;
