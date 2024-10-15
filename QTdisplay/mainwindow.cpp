@@ -2,6 +2,7 @@
 #include "./ui_mainwindow.h"
 #include "../Cfiles/structs.h"
 #include "../Cfiles/buildBREP.h"
+#include "../Cfiles/jsonify.h"
 #include <QPainter>
 #include <qpoint.h>
 #include <QPaintEvent>
@@ -60,6 +61,8 @@ MainWindow::MainWindow(QWidget *parent)
     memcpy(G1.edgeList, elist, sizeof(Edge_2d) * 4);
     Orthograpic_set set={{G1,G1,G1}};
 
+    save_orthographic_set_as_json("cube",&set);
+
     this->object.vertexList = nullptr; // or initialize to a valid list
     this->object.edgeList = nullptr; // or initialize to a valid list
     this->object.vertexNum = 0; // Initialize to zero
@@ -90,8 +93,8 @@ void MainWindow::paintEvent(QPaintEvent *event)
         Vertex_3d* vStart = edge.vertices[0];
         Vertex_3d* vEnd = edge.vertices[1];
 
-        QPoint startPoint(400 * (vStart->coords[0]+vStart->coords[2]*0.5), 400 * (vStart->coords[1]+vStart->coords[2]*0.25));
-        QPoint endPoint(400 * (vEnd->coords[0]+vEnd->coords[2]*0.5), 400 * (vEnd->coords[1]+vEnd->coords[2]*0.25));
+        QPoint startPoint(100 * (vStart->coords[0]-vStart->coords[2]*0.5)+300, 100 * (vStart->coords[1]+vStart->coords[2]*0.25)+300);
+        QPoint endPoint(100 * (vEnd->coords[0]-vEnd->coords[2]*0.5)+300, 100 * (vEnd->coords[1]+vEnd->coords[2]*0.25)+300);
 
         qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
 

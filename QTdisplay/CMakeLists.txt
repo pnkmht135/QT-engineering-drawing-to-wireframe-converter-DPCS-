@@ -17,6 +17,9 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets LinguistTools)
 
 set(TS_FILES untitled_en_IN.ts)
 
+set(CJSON_DIR ../cJSON)  # Adjust the path as needed
+set(CJSON_SOURCES ${CJSON_DIR}/cJSON.c)
+
 set(PROJECT_SOURCES
     main.cpp
         mainwindow.cpp
@@ -25,6 +28,9 @@ set(PROJECT_SOURCES
         ../Cfiles/buildBREP.c
         ../Cfiles/buildBREP.h
         ../Cfiles/structs.h
+        ../Cfiles/jsonify.c
+        ../Cfiles/jsonify.h
+        ${CJSON_SOURCES}
         ${TS_FILES}
 )
 
@@ -57,6 +63,8 @@ endif()
 
 target_link_libraries(untitled PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 
+# Include directories
+target_include_directories(untitled PRIVATE ${CJSON_DIR})
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.

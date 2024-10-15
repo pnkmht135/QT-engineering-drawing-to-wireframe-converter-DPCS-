@@ -3,8 +3,7 @@
 #include <string.h>
 #include "structs.h"
 #include "buildBREP.h"
-#ifndef _STRUCTS_
-#endif
+// #include "jsonify.h"
 
 Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty brep object and filles vertex info
     //assume first view is the front (xy) plane
