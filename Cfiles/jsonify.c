@@ -10,6 +10,10 @@ extern "C" {
 
 // Function to serialize a Vertex_2d
 cJSON *serialize_vertex_2d(Vertex_2d *vertex) {
+    if (!vertex) {
+        printf("Vertex_2d is NULL\n");
+        return NULL; // Early return if vertex is NULL
+    }
     cJSON *json_vertex = cJSON_CreateObject();
     if (!json_vertex) {return NULL;}
 
@@ -22,14 +26,17 @@ cJSON *serialize_vertex_2d(Vertex_2d *vertex) {
 
 // Function to serialize an Edge_2d
 cJSON *serialize_edge_2d(Edge_2d *edge) {
+    if (!edge) {
+        printf("Edge_2d is NULL\n");
+        return NULL; // Early return if edge is NULL
+    }
     cJSON *json_edge = cJSON_CreateObject();
     if (!json_edge) return NULL;
 
-    cJSON_AddItemToObject(json_edge, "vertices", cJSON_CreateArray());
-    for (int i = 0; i < 2; i++) {
-        cJSON *json_vertex = serialize_vertex_2d(&edge->vertices[i]);
-        cJSON_AddItemToArray(json_edge->child->child->next, json_vertex);
-    }
+    cJSON *json_vertex = serialize_vertex_2d(&edge->vertices[0]);
+    cJSON_AddItemToObject(json_edge, "v1", json_vertex);
+    cJSON *json_vertex1 = serialize_vertex_2d(&edge->vertices[1]);
+    cJSON_AddItemToObject(json_edge, "v2", json_vertex1);
 
     cJSON_AddNumberToObject(json_edge, "dotted", edge->dotted);
     return json_edge;
@@ -38,7 +45,10 @@ cJSON *serialize_edge_2d(Edge_2d *edge) {
 // Function to serialize a Graph
 cJSON *serialize_graph(Graph *graph) {
     cJSON *json_graph = cJSON_CreateObject();
-    if (!json_graph) return NULL;
+    if (!json_graph) {
+        printf("Graph is NULL\n");
+        return NULL;
+    }
 
     cJSON_AddNumberToObject(json_graph, "vertexNum", graph->vertexNum);
 
@@ -48,6 +58,8 @@ cJSON *serialize_graph(Graph *graph) {
         cJSON_AddItemToArray(json_vertex_list, json_vertex);
     }
     cJSON_AddItemToObject(json_graph, "vertexList", json_vertex_list);
+
+    cJSON_AddNumberToObject(json_graph, "edgeNum", graph->edgeNum);
 
     cJSON *json_edge_list = cJSON_CreateArray();
     for (int i = 0; i < graph->edgeNum; i++) {

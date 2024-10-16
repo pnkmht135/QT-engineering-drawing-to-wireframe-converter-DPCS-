@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include <QPoint>
 #include "../Cfiles/structs.h"
+#include "PaintWindow.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -18,11 +19,15 @@ public:
     ~MainWindow();
 
 protected:
-    void paintEvent(QPaintEvent *event) override;
+    // void paintEvent(QPaintEvent *event) override;
 
 private:
     Ui::MainWindow *ui;
+    PaintWindow* paintWindow; // Pointer to the paint window
     brepObj object; // Declare object as a member variable
+
+private slots:
+    void on_submitGraphs_clicked();
 };
 
 #endif // MAINWINDOW_H
