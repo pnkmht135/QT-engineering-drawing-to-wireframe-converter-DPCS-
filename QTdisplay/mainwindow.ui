@@ -17,9 +17,9 @@
    <widget class="QPushButton" name="submitGraphs">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>290</y>
-      <width>80</width>
+      <x>40</x>
+      <y>500</y>
+      <width>141</width>
       <height>18</height>
      </rect>
     </property>
@@ -30,10 +30,10 @@
    <widget class="QPlainTextEdit" name="xyVertexInput">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>20</y>
+      <x>40</x>
+      <y>70</y>
       <width>141</width>
-      <height>101</height>
+      <height>151</height>
      </rect>
     </property>
     <property name="plainText">
@@ -46,10 +46,10 @@
    <widget class="QPlainTextEdit" name="yzVertexInput">
     <property name="geometry">
      <rect>
-      <x>150</x>
-      <y>20</y>
+      <x>200</x>
+      <y>70</y>
       <width>141</width>
-      <height>101</height>
+      <height>151</height>
      </rect>
     </property>
     <property name="plainText">
@@ -62,10 +62,10 @@
    <widget class="QPlainTextEdit" name="xzVertexInput">
     <property name="geometry">
      <rect>
-      <x>290</x>
-      <y>20</y>
+      <x>360</x>
+      <y>70</y>
       <width>141</width>
-      <height>101</height>
+      <height>151</height>
      </rect>
     </property>
     <property name="plainText">
@@ -78,10 +78,10 @@
    <widget class="QPlainTextEdit" name="xyEdgeInput">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>160</y>
+      <x>40</x>
+      <y>290</y>
       <width>141</width>
-      <height>101</height>
+      <height>151</height>
      </rect>
     </property>
     <property name="plainText">
@@ -94,10 +94,10 @@
    <widget class="QPlainTextEdit" name="yzEdgeInput">
     <property name="geometry">
      <rect>
-      <x>150</x>
-      <y>160</y>
+      <x>200</x>
+      <y>290</y>
       <width>141</width>
-      <height>101</height>
+      <height>151</height>
      </rect>
     </property>
     <property name="plainText">
@@ -110,10 +110,10 @@
    <widget class="QPlainTextEdit" name="xzEdgeInput">
     <property name="geometry">
      <rect>
-      <x>290</x>
-      <y>160</y>
+      <x>360</x>
+      <y>290</y>
       <width>141</width>
-      <height>101</height>
+      <height>151</height>
      </rect>
     </property>
     <property name="plainText">
@@ -126,8 +126,8 @@
    <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>0</y>
+      <x>40</x>
+      <y>50</y>
       <width>131</width>
       <height>16</height>
      </rect>
@@ -139,8 +139,8 @@
    <widget class="QLabel" name="label_2">
     <property name="geometry">
      <rect>
-      <x>150</x>
-      <y>0</y>
+      <x>200</x>
+      <y>50</y>
       <width>131</width>
       <height>16</height>
      </rect>
@@ -152,8 +152,8 @@
    <widget class="QLabel" name="label_3">
     <property name="geometry">
      <rect>
-      <x>290</x>
-      <y>0</y>
+      <x>360</x>
+      <y>50</y>
       <width>131</width>
       <height>16</height>
      </rect>
@@ -165,8 +165,8 @@
    <widget class="QLabel" name="label_4">
     <property name="geometry">
      <rect>
-      <x>10</x>
-      <y>140</y>
+      <x>40</x>
+      <y>270</y>
       <width>131</width>
       <height>16</height>
      </rect>
@@ -178,8 +178,8 @@
    <widget class="QLabel" name="label_5">
     <property name="geometry">
      <rect>
-      <x>150</x>
-      <y>140</y>
+      <x>200</x>
+      <y>270</y>
       <width>131</width>
       <height>16</height>
      </rect>
@@ -191,14 +191,132 @@
    <widget class="QLabel" name="label_6">
     <property name="geometry">
      <rect>
-      <x>290</x>
-      <y>140</y>
+      <x>360</x>
+      <y>270</y>
       <width>131</width>
       <height>16</height>
      </rect>
     </property>
     <property name="text">
      <string>Input xz Edges here</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_7">
+    <property name="geometry">
+     <rect>
+      <x>50</x>
+      <y>520</y>
+      <width>211</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Can take input of up to 2dp</string>
+    </property>
+   </widget>
+   <widget class="QPlainTextEdit" name="transformations">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>70</y>
+      <width>111</width>
+      <height>211</height>
+     </rect>
+    </property>
+    <property name="plainText">
+     <string>T,0,0,0
+R,0,1,0,0</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="Transfor">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>300</y>
+      <width>111</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Transform</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_8">
+    <property name="geometry">
+     <rect>
+      <x>540</x>
+      <y>50</y>
+      <width>91</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Input Transformations:</string>
+    </property>
+   </widget>
+   <widget class="QPlainTextEdit" name="slicingSpecs">
+    <property name="geometry">
+     <rect>
+      <x>660</x>
+      <y>70</y>
+      <width>111</width>
+      <height>211</height>
+     </rect>
+    </property>
+    <property name="plainText">
+     <string>Bithc</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_10">
+    <property name="geometry">
+     <rect>
+      <x>60</x>
+      <y>460</y>
+      <width>211</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Enter file name for your .obj file:</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>460</y>
+      <width>131</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>myObject</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="Slice">
+    <property name="geometry">
+     <rect>
+      <x>660</x>
+      <y>300</y>
+      <width>111</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Slice</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_9">
+    <property name="geometry">
+     <rect>
+      <x>660</x>
+      <y>50</y>
+      <width>121</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Input Slicing Specifications</string>
     </property>
    </widget>
   </widget>

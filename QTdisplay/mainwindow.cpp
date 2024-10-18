@@ -9,6 +9,9 @@
 #include <stdlib.h>
 #include <QRegularExpression>
 
+// QLocale::setDefault(QLocale(QLocale::C));
+// QLocale::setDefault(QLocale::c()); // Use the default "C" locale which uses '.' as the decimal separator
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)

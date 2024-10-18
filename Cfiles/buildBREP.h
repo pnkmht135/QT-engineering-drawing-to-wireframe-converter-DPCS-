@@ -4,7 +4,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
+//update this
 Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object);//takes empty brep object and filles vertex info
 
 int edgeExists(Vertex_2d v1,Vertex_2d v2);

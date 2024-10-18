@@ -1,16 +1,20 @@
 #include "mainwindow.h"
-#include "../Cfiles/structs.h"
-#include "../Cfiles/buildBREP.h"
+// #include "../Cfiles/structs.h"
+// #include "../Cfiles/buildBREP.h"
 #include <QApplication>
 #include <QLocale>
 #include <QTranslator>
 #include <QLine>
 #include <QPainter>
-
+#include <QApplication>
+#include <QLocale>
+#include "mainwindow.h" // Include your main window header
 
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
+    // Set the locale to C for consistent decimal handling
+    QLocale::setDefault(QLocale(QLocale::C));
 
     QTranslator translator;
     const QStringList uiLanguages = QLocale::system().uiLanguages();

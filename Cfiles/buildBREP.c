@@ -1,6 +1,7 @@
 #include <stdio.h> //add include gaurd??
 #include <stdlib.h>//for malloc
 #include <string.h>
+#include <stdbool.h>
 #include "structs.h"
 #include "buildBREP.h"
 // #include "jsonify.h"
@@ -73,14 +74,24 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
     return reference;
 }
 
-int vertexEqual (Vertex_2d v1,Vertex_2d v2){
+bool vertexEqual (Vertex_2d v1,Vertex_2d v2){
     if (v1.coords[0] == v2.coords[0] && v1.coords[1] == v2.coords[1]){
         return 1;
     }
     return 0;
 }
 
+bool vertexEqual3d (Vertex_3d v1,Vertex_3d v2){
+    if (v1.coords[0] == v2.coords[0] && v1.coords[1] == v2.coords[1] && v1.coords[2] == v2.coords[2]){
+        return 1;
+    }
+    return 0;
+}
+
 int edgeExists(Vertex_2d v1,Vertex_2d v2) {
+    if (vertexEqual(v1,v2)==1){
+        return 1;
+    }
     for (int i=0;i<v1.edgesNum;i++){
         printf("v1: edgesNum=%d, edgeList[i]=%d %d, i=%d\n", v1.edgesNum, v1.edgeList[i].vertices[1].coords[0],v1.edgeList[i].vertices[1].coords[1],i);
         if (v1.edgeList && i < v1.edgesNum){
@@ -91,17 +102,17 @@ int edgeExists(Vertex_2d v1,Vertex_2d v2) {
     return 0;
 }//edit, this needs to take in ortho set and use that?
 
-Vertex_2d* find_Projectios(Orthograpic_set proj,Vertex_3d point){
+Vertex_2d* find_Projections(Orthograpic_set proj,Vertex_3d point){
     Vertex_2d xy;
     Vertex_2d yz;
     Vertex_2d xz;
-    for (int k=0;k<proj.projections[0].vertexNum;k++){//find tis vertex in xy plane
+    for (int k=0;k<proj.projections[0].vertexNum;k++){//find its vertex in xy plane
         if(proj.projections[0].vertexList[k].coords[0]==point.coords[0] && proj.projections[0].vertexList[k].coords[1]==point.coords[1]){
             xy=proj.projections[0].vertexList[k];
             break;
         }
     }
-    for (int k=0;k<proj.projections[1].vertexNum;k++){//find tis vertex in yz plane
+    for (int k=0;k<proj.projections[1].vertexNum;k++){//find its vertex in yz plane
         if(proj.projections[1].vertexList[k].coords[0]==point.coords[1] && proj.projections[1].vertexList[k].coords[1]==point.coords[2]){
             yz=proj.projections[1].vertexList[k];
             break;
@@ -135,14 +146,14 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
     Vertex_2d* compList;
     for (int i=0;i<object->vertexNum;i++){
         //TRY HAVE BREP OBJECT HAVE OTHROSET AS PART OF IT?????
-        Vertex_2d* pList=find_Projectios(proj,object->vertexList[i]);
+        Vertex_2d* pList=find_Projections(proj,object->vertexList[i]);//find its projection points
         for (int j=i+1;j<object->vertexNum;j++){//check against all other edges
-            Vertex_2d* compList=find_Projectios(proj,object->vertexList[j]);
+            Vertex_2d* compList=find_Projections(proj,object->vertexList[j]);
             int exists0 = edgeExists(pList[0],compList[0]);
             int exists1 = edgeExists(pList[1],compList[1]);
             int exists2 = edgeExists(pList[2],compList[2]);
-            printf("Checking edges: exists0=%d, exists1=%d, exists2=%d\n", exists0, exists1, exists2);
-            if (exists0==1 && exists1==1 && exists2==1){
+            // printf("Checking edges: exists0=%d, exists1=%d, exists2=%d\n", exists0, exists1, exists2);
+            if (exists0+exists1+exists2==3){
                 Edge_3d edge;
                 edge.loops[0]=NULL;
                 edge.loops[1]=NULL;
@@ -198,15 +209,15 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
 
 int areEdgesCoplanar(Edge_3d line1, Edge_3d line2, Edge_3d line3) {
     // Calculate direction vectors
-    float d1[] = {line1.vertices[1]->coords[0] - line1.vertices[0]->coords[0], line1.vertices[1]->coords[1] - line1.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line1.vertices[2]->coords[2]};
-    float d2[] = {line2.vertices[1]->coords[0] - line2.vertices[0]->coords[0], line2.vertices[1]->coords[1] - line2.vertices[0]->coords[1], line2.vertices[1]->coords[0] - line2.vertices[2]->coords[2]};
-    float d3[] = {line3.vertices[1]->coords[0] - line3.vertices[0]->coords[0], line3.vertices[1]->coords[1] - line3.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line3.vertices[2]->coords[2]};
+    float d1[] = {line1.vertices[1]->coords[0] - line1.vertices[0]->coords[0], line1.vertices[1]->coords[1] - line1.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line1.vertices[0]->coords[2]};
+    float d2[] = {line2.vertices[1]->coords[0] - line2.vertices[0]->coords[0], line2.vertices[1]->coords[1] - line2.vertices[0]->coords[1], line2.vertices[1]->coords[0] - line2.vertices[0]->coords[2]};
+    float d3[] = {line3.vertices[1]->coords[0] - line3.vertices[0]->coords[0], line3.vertices[1]->coords[1] - line3.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line3.vertices[0]->coords[2]};
     // Point d2 = {line2.end.x - line2.start.x, line2.end.y - line2.start.y, line2.end.z - line2.start.z};
     // Point d3 = {line3.end.x - line3.start.x, line3.end.y - line3.start.y, line3.end.z - line3.start.z};
 
     // Vector from line1.start to line2.start
     // float vAC[] = {line2.start.x - line1.start.x, line2.start.y - line1.start.y, line2.start.z - line1.start.z};
-    float vAC[] = {line2.vertices[0]->coords[0] - line1.vertices[0]->coords[0], line2.vertices[0]->coords[1] - line1.vertices[0]->coords[1], line2.vertices[0]->coords[0] - line1.vertices[2]->coords[2]};
+    float vAC[] = {line2.vertices[0]->coords[0] - line1.vertices[0]->coords[0], line2.vertices[0]->coords[1] - line1.vertices[0]->coords[1], line2.vertices[0]->coords[0] - line1.vertices[0]->coords[2]};
 
     // Calculate the scalar triple product (determinant)
     float volume = d1[0] * (d2[1] * vAC[2] - d2[2] * vAC[1]) -
@@ -216,11 +227,84 @@ int areEdgesCoplanar(Edge_3d line1, Edge_3d line2, Edge_3d line3) {
     return volume == 0; // 1 if coplanar, 0 otherwise
 }
 
-// Loop *potential_loops(brepObj object,Orthograpic_set proj){ //Do BFS to find loops, only take coplanar loops, use loopnum to see which edgea already explored
-//     for (int i=0;i<object.edgeNum;i++){
-        
-//     }
-// }
+Loop *potential_loops(brepObj object,Orthograpic_set proj){ //Do BFS to find loops, only take coplanar loops, use loopnum to see which edgea already explored
+    // Dynamic array to hold potential loops
+    Loop* loops = (Loop*)malloc(sizeof(Loop) * object.edgeNum);
+    int loopCount = 0;
+
+    // Track visited edges
+    bool* visited = (bool*)calloc(object.edgeNum, sizeof(bool));
+    Edge_3d* stack = (Edge_3d*)malloc(sizeof(Edge_3d) * object.edgeNum);
+    for (int i = 0; i < object.edgeNum; i++) {
+        if (visited[i]) continue; // Skip already visited edges
+
+        // Start a new loop
+        Loop currentLoop;
+        currentLoop.edgeList = (Edge_3d*)malloc(sizeof(Edge_3d) * object.edgeNum);
+        currentLoop.size = 0;
+        currentLoop.counterclock = 1; // Initialize as needed
+        // currentLoop.signList = (int*)malloc(sizeof(int) * object.edgeNum); // Allocate signList
+        currentLoop.face = NULL; // Placeholder for face association
+        currentLoop.object = &object; // Reference to the brepObj
+
+        // Stack for DFS
+        // Edge_3d* stack = (Edge_3d*)malloc(sizeof(Edge_3d) * object.edgeNum);
+        int stackIndex = 0;
+
+        // Push the initial edge onto the stack
+        stack[stackIndex++] = object.edgeList[i];
+
+        while (stackIndex > 0) {//DFS
+            Edge_3d currentEdge = stack[--stackIndex];
+            visited[i] = true; // Mark the edge as visited
+
+            // Add the edge to the current loop
+            currentLoop.edgeList[currentLoop.size++] = currentEdge;
+
+            // Find all edges connected to the current edge
+            for (int j = 0; j < object.edgeNum; j++) {
+                // Check if edge j shares a vertex with the current edge
+                if (!visited[j] &&//change
+                    (vertexEqual3d(*currentEdge.vertices[0], *object.edgeList[j].vertices[0]) ||
+                     vertexEqual3d(*currentEdge.vertices[0], *object.edgeList[j].vertices[1]) ||
+                     vertexEqual3d(*currentEdge.vertices[1], *object.edgeList[j].vertices[0]) ||
+                     vertexEqual3d(*currentEdge.vertices[1], *object.edgeList[j].vertices[1]))) {
+                    stack[stackIndex++] = object.edgeList[j]; // Add to stack
+                }
+            }
+        }
+
+        // Check if all edges in the current loop are coplanar
+        bool coplanar = true;
+        for (int k = 1; k < currentLoop.size && coplanar; k++) {
+            if (!areEdgesCoplanar(currentLoop.edgeList[0], currentLoop.edgeList[k], currentLoop.edgeList[0])) {
+                coplanar = false;
+            }
+        }
+
+        if (coplanar) {
+            // Save the identified loop if it is coplanar
+            loops[loopCount++] = currentLoop;
+        } else {
+            // Free the current loop's edges and signList if not coplanar
+            free(currentLoop.edgeList);
+        }
+    }
+    // Clean up
+    free(visited);
+    free(stack);
+
+    // Resize loops array to actual count of loops found
+    if (loopCount==0){
+        printf("No Loops Found");
+        return NULL;
+    }
+    loops = (Loop*)realloc(loops, sizeof(Loop) * loopCount);
+
+    // Returning the list of potential loops
+    object.loopNum=loopCount;
+    return loops;
+}
 
 // Loop *real_loops(brepObj object,Orthograpic_set proj){
 //     for (int i=0;i<object.edgeNum;i++){
@@ -229,4 +313,15 @@ int areEdgesCoplanar(Edge_3d line1, Edge_3d line2, Edge_3d line3) {
 //         }
 //     }
 // }
+
+Face *face_Maker(brepObj object,Orthograpic_set proj, Loop *loops){
+    Face *list=(Face*)malloc(sizeof(Face)*object.loopNum);
+    for (int i=0;i<object.loopNum;i++){
+        Face currentFace;
+        currentFace.object=&object;
+        currentFace.size=1;
+        currentFace.list=&loops[i];
+    }
+    return list;
+}
 

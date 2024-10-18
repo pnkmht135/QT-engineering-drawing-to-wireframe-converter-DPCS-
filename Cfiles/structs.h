@@ -37,7 +37,7 @@ typedef struct Loop{
     int counterclock; //boolean identifer, will either be 1 or 0
     int size;
     Edge_3d *edgeList;
-    int *signList; // holds boolean 0/1 corresponding to the direction of the edge in edgeList
+    // int *signList; // holds boolean 0/1 corresponding to the direction of the edge in edgeList
     Face *face;
 //May have many associated edges (size), thus it will have a list of edges
 
