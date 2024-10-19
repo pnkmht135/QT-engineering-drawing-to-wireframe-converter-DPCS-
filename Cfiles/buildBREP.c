@@ -159,9 +159,9 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
                 edge.vertices[0]=&(object->vertexList[i]);
                 edge.vertices[1]=&(object->vertexList[j]);
                 object->vertexList[i].edgeList[object->vertexList[i].edgesNum]=edge;
-                object->vertexList[i].edgesNum+=1;
+                object->vertexList[i].edgesNum+=1;//issue
                 object->vertexList[j].edgeList[object->vertexList[j].edgesNum]=edge;
-                object->vertexList[j].edgesNum+=1;
+                object->vertexList[j].edgesNum+=1;//issue
                 if (edgeNum < maxEdges) {
                     list[edgeNum] = edge;
                     edgeNum++;
@@ -259,21 +259,21 @@ Loop *potential_loops(brepObj *object,Orthograpic_set proj){ //Do BFS to find lo
         stackIndex+=1;
         while (stackIndex > 0) {//DFS
             stackIndex-=1;
-            Edge_3d currentEdge = *stack[stackIndex];//segment
+            Edge_3d* currentEdge = stack[stackIndex];//segment
             // visited[i] = true; // Mark the edge as visited
             object->edgeList[i].loopNum=0; //Mark edge as visited
-            currentEdge.loopNum=i; //used to track if visited or not
+            currentEdge->loopNum=i; //used to track if visited or not
 
             // Add the edge to the current loop
             if (currentLoop.size < object->edgeNum) {
-                currentLoop.edgeList[currentLoop.size] = currentEdge;//seg fault?
+                currentLoop.edgeList[currentLoop.size] = *currentEdge;//seg fault?
                 currentLoop.size+=1;
-            }else{printf("What in the hell");}
+            }else{printf("What in the hell");}//keeps printing this
 
             // Find all edges connected to the current edge
-            for (int j=0;j<currentEdge.vertices[0]->edgesNum;j++){//Segmentation fault
-                if(currentEdge.vertices[0]->edgeList[j].loopNum!=0){
-                    stack[stackIndex] = &currentEdge.vertices[0]->edgeList[j];
+            for (int j=0;j<currentEdge->vertices[0]->edgesNum;j++){//Segmentation fault?
+                if(currentEdge->vertices[0]->edgeList[j].loopNum!=0){//segmentation fault:edgenum is 618?????
+                    stack[stackIndex] = &(currentEdge->vertices[0]->edgeList[j]); //segmentation fault
                     stackIndex+=1;
                 }
             }

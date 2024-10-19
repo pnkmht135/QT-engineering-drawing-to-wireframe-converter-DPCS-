@@ -43,8 +43,8 @@ void MainWindow::on_submitGraphs_clicked() {
         // Fill the vertex list
         for (int i = 0; i < graph.vertexNum; ++i) {
             QStringList coords = vertexList[i].split(",");
-            graph.vertexList[i].coords[0] = coords[0].toDouble();
-            graph.vertexList[i].coords[1] = coords[1].toDouble();
+            graph.vertexList[i].coords[0] = 100*coords[0].toDouble();
+            graph.vertexList[i].coords[1] = 100*coords[1].toDouble();
             graph.vertexList[i].edgesNum = 0; // Initialize edges
             graph.vertexList[i].edgeList= ((Edge_2d*)malloc(sizeof(Edge_2d) * MAX_EDGES_PER_VERTEX));
         }
@@ -63,12 +63,12 @@ void MainWindow::on_submitGraphs_clicked() {
 
             // Find the indices of the vertices
             for (int j = 0; j < graph.vertexNum; ++j) {
-                if (QString::number(graph.vertexList[j].coords[0]) == vertices[0] &&
-                    QString::number(graph.vertexList[j].coords[1]) == vertices[1]) {
+                if (graph.vertexList[j].coords[0] == vertices[0].toDouble()*100 &&
+                    graph.vertexList[j].coords[1] == vertices[1].toDouble()*100) {
                     vIndex1 = j;
                 }
-                if (QString::number(graph.vertexList[j].coords[0]) == vertices[2] &&
-                    QString::number(graph.vertexList[j].coords[1]) == vertices[3]) {
+                if (graph.vertexList[j].coords[0] == vertices[2].toDouble()*100 &&
+                    graph.vertexList[j].coords[1] == vertices[3].toDouble()*100) {
                     vIndex2 = j;
                 }
             }
@@ -103,8 +103,8 @@ void MainWindow::on_submitGraphs_clicked() {
 
     Vertex_2d*** ref=ortho_vertexes(orthoset,&(this->object));
     ortho_edges(&(this->object),orthoset,ref);
-    Loop *loops=potential_loops(&(this->object),orthoset);
-    face_Maker(&(this->object),orthoset,loops);
+    // Loop *loops=potential_loops(&(this->object),orthoset);
+    // face_Maker(&(this->object),orthoset,loops);
 
     // Refresh the display
     this->update();
