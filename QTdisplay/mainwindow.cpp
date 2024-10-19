@@ -3,6 +3,7 @@
 #include "../Cfiles/structs.h"
 #include "../Cfiles/buildBREP.h"
 #include "../Cfiles/jsonify.h"
+#include "../Cfiles/Writeobj.h"
 #include <QPainter>
 #include <qpoint.h>
 #include <QPaintEvent>
@@ -103,8 +104,8 @@ void MainWindow::on_submitGraphs_clicked() {
 
     Vertex_2d*** ref=ortho_vertexes(orthoset,&(this->object));
     ortho_edges(&(this->object),orthoset,ref);
-    // Loop *loops=potential_loops(&(this->object),orthoset);
-    // face_Maker(&(this->object),orthoset,loops);
+    Loop *loops=potential_loops(&(this->object),orthoset);
+    face_Maker(&(this->object),orthoset,loops);
 
     // Refresh the display
     this->update();

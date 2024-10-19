@@ -158,10 +158,15 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
                 edge.loopNum=-1;
                 edge.vertices[0]=&(object->vertexList[i]);
                 edge.vertices[1]=&(object->vertexList[j]);
-                object->vertexList[i].edgeList[object->vertexList[i].edgesNum]=edge;
-                object->vertexList[i].edgesNum+=1;//issue
-                object->vertexList[j].edgeList[object->vertexList[j].edgesNum]=edge;
-                object->vertexList[j].edgesNum+=1;//issue
+                Edge_3d *newEdgeForI = malloc(sizeof(Edge_3d));
+                *newEdgeForI = edge; // Copy the edge to a new instance
+                object->vertexList[i].edgeList[object->vertexList[i].edgesNum] = edge;//should I change vertices to have list of pointers to edge instead?
+                object->vertexList[i].edgesNum += 1;
+
+                Edge_3d *newEdgeForJ = malloc(sizeof(Edge_3d));
+                *newEdgeForJ = edge; // Copy the edge to a new instance
+                object->vertexList[j].edgeList[object->vertexList[j].edgesNum] = *newEdgeForJ;
+                object->vertexList[j].edgesNum += 1;
                 if (edgeNum < maxEdges) {
                     list[edgeNum] = edge;
                     edgeNum++;
@@ -205,7 +210,7 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
      object->edgeNum=edgeNum;
 
      object->edgeList=list;
-     free(reference);
+     // free(reference);
      return;
 }//Need to account for the edge cases where a continous edge appears to
 // be non-continous when an vertex projects on top of it
@@ -251,7 +256,6 @@ Loop *potential_loops(brepObj *object,Orthograpic_set proj){ //Do BFS to find lo
         currentLoop.object = object; // Reference to the brepObj
 
         // Stack for DFS
-        Edge_3d** stack = (Edge_3d**)malloc(sizeof(Edge_3d*) * object->edgeNum);
         int stackIndex = 0;
 
         // Push the initial edge onto the stack
@@ -265,15 +269,15 @@ Loop *potential_loops(brepObj *object,Orthograpic_set proj){ //Do BFS to find lo
             currentEdge->loopNum=i; //used to track if visited or not
 
             // Add the edge to the current loop
-            if (currentLoop.size < object->edgeNum) {
-                currentLoop.edgeList[currentLoop.size] = *currentEdge;//seg fault?
+            // if (currentLoop.size < object->edgeNum) {
+                currentLoop.edgeList[currentLoop.size] = *currentEdge;//seg fault? no?
                 currentLoop.size+=1;
-            }else{printf("What in the hell");}//keeps printing this
+            // }else{printf("What in the hell");}//keeps printing this
 
             // Find all edges connected to the current edge
-            for (int j=0;j<currentEdge->vertices[0]->edgesNum;j++){//Segmentation fault?
-                if(currentEdge->vertices[0]->edgeList[j].loopNum!=0){//segmentation fault:edgenum is 618?????
-                    stack[stackIndex] = &(currentEdge->vertices[0]->edgeList[j]); //segmentation fault
+            for (int j=0;j<currentEdge->vertices[0]->edgesNum;j++){//Segmentation fault! (has to do wuth above ka if statement) currentEdge->vertices are not there??
+                if(currentEdge->vertices[0]->edgeList[j].loopNum!=0){//segmentation fault (not fixed)
+                    stack[stackIndex] = &(currentEdge->vertices[0]->edgeList[j]); //segmentation fault edgenum of v[0] still coming to be garbage
                     stackIndex+=1;
                 }
             }

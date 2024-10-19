@@ -31,6 +31,7 @@ set(PROJECT_SOURCES
         ../Cfiles/jsonify.c
         ../Cfiles/jsonify.h
         ../Cfiles/WriteObj.c
+        ../Cfiles/WriteObj.h
         ${CJSON_SOURCES}
         ${TS_FILES}
 )
