@@ -16,6 +16,14 @@ void PaintWindow::setObjectData(const brepObj& obj) {
 void PaintWindow::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
+    painter.setPen(QPen(Qt::blue, 4));
+    QPoint origin(500,500);
+    QPoint x(500+100,500);
+    QPoint y(500,500-100);
+    QPoint z(500+50,500+25);
+    painter.drawLine(origin, x);
+    painter.drawLine(origin, y);
+    painter.drawLine(origin, z);
 
     painter.setPen(QPen(Qt::black, 3)); // Set pen color and width
 
@@ -27,8 +35,8 @@ void PaintWindow::paintEvent(QPaintEvent *event)
         Vertex_3d* vStart = edge.vertices[0];
         Vertex_3d* vEnd = edge.vertices[1];
 //change the method for displaying it, look into weak projection
-        QPoint startPoint(-1 * (vStart->coords[0]+vStart->coords[2]*0.5)+500, -1 * (vStart->coords[1]-vStart->coords[2]*0.25)+500);
-        QPoint endPoint(-1 * (vEnd->coords[0]+vEnd->coords[2]*0.5)+500, -1 * (vEnd->coords[1]-vEnd->coords[2]*0.25)+500);
+        QPoint startPoint(1 * (vStart->coords[0]+vStart->coords[2]*0.5)+500, -1 * (vStart->coords[1]-vStart->coords[2]*0.25)+500);
+        QPoint endPoint(1 * (vEnd->coords[0]+vEnd->coords[2]*0.5)+500, -1 * (vEnd->coords[1]-vEnd->coords[2]*0.25)+500);
 
         // qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
 

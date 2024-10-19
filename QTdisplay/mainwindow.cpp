@@ -179,7 +179,7 @@ void MainWindow::on_Transform_clicked() {
                         qDebug() << "Please submit a valid transformation.";
                         continue;
                     }
-                    double deg=instructions[4].toDouble();
+                    double deg=instructions[4].toDouble()* (M_PI / 180.0);
                     double cos0=cos(deg);
                     double sin0=sin(deg);
                     for (int j = 0; j < object->vertexNum; j++) {
