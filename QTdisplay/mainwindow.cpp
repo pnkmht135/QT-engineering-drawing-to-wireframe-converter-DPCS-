@@ -9,6 +9,7 @@
 #include <QPaintEvent>
 #include <stdlib.h>
 #include <QRegularExpression>
+#include <cmath>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -163,6 +164,21 @@ void MainWindow::on_Transform_clicked() {
                 }
                 if (instructions[0]=='R' && instructions.size()==5){
                     //add rotation matrix stuff
+                    double ux= instructions[1].toDouble();
+                    double uy= instructions[2].toDouble();
+                    double uz= instructions[3].toDouble();
+                    double deg=instructions[4].toDouble();
+                    double cos0=cos(deg);
+                    double sin0=sin(deg);
+                    for (int j = 0; j < object->vertexNum; j++) {
+                        double x=object->vertexList[j].coords[0];
+                        double y=object->vertexList[j].coords[1];
+                        double z=object->vertexList[j].coords[2];
+
+                        object->vertexList[j].coords[0]=x*(ux*ux*(1-cos0)+cos0)+y*(ux*uy*(1-cos0)-uz*sin0)+z*(ux*uz*(1-cos0)+uy*sin0);
+                        object->vertexList[j].coords[1]=x*(ux*uy*(1-cos0)+uz*sin0)+y*(uy*uy*(1-cos0)+cos0)+z*(uy*uz*(1-cos0)-ux*sin0);
+                        object->vertexList[j].coords[2]=x*(ux*uz*(1-cos0)-uy*sin0)+y*(uy*uz*(1-cos0)+ux*sin0)+z*(uz*uz*(1-cos0)+cos0);
+                    }
                 }
                 else{
                     qDebug() << "Please submit a valid transformation.";

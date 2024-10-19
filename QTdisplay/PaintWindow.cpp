@@ -27,8 +27,8 @@ void PaintWindow::paintEvent(QPaintEvent *event)
         Vertex_3d* vStart = edge.vertices[0];
         Vertex_3d* vEnd = edge.vertices[1];
 //change the method for displaying it, look into weak projection
-        QPoint startPoint(-1 * (vStart->coords[0]-vStart->coords[2]*0.5)+500, -1 * (vStart->coords[1]+vStart->coords[2]*0.25)+500);
-        QPoint endPoint(-1 * (vEnd->coords[0]-vEnd->coords[2]*0.5)+500, -1 * (vEnd->coords[1]+vEnd->coords[2]*0.25)+500);
+        QPoint startPoint(-1 * (vStart->coords[0]+vStart->coords[2]*0.5)+500, -1 * (vStart->coords[1]-vStart->coords[2]*0.25)+500);
+        QPoint endPoint(-1 * (vEnd->coords[0]+vEnd->coords[2]*0.5)+500, -1 * (vEnd->coords[1]-vEnd->coords[2]*0.25)+500);
 
         // qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
 
