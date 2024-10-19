@@ -48,7 +48,7 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
             for(int k=0;k<m;k++){ //loop though points of interest in the xz plane
                 if (yz[temp1[j]].coords[1]==xz[temp2[k]].coords[1]){ //If the z coordinate is the same
     //store the coordinates into list
-                    list[vertNum3d].edgeList=(Edge_3d*)malloc(sizeof(Edge_3d)*maxEdges);
+                    list[vertNum3d].edgeList = (Edge_3d**)malloc(sizeof(Edge_3d*) * maxEdges);
                     list[vertNum3d].edgesNum=0;
                     list[vertNum3d].coords[0]=x;//Malloc the edgelist?
                     list[vertNum3d].coords[1]=y;
@@ -158,14 +158,14 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
                 edge.loopNum=-1;
                 edge.vertices[0]=&(object->vertexList[i]);
                 edge.vertices[1]=&(object->vertexList[j]);
-                Edge_3d *newEdgeForI = malloc(sizeof(Edge_3d));
-                *newEdgeForI = edge; // Copy the edge to a new instance
-                object->vertexList[i].edgeList[object->vertexList[i].edgesNum] = edge;//should I change vertices to have list of pointers to edge instead?
+                // Edge_3d *newEdgeForI = (Edge_3d*)malloc(sizeof(Edge_3d));
+                // *newEdgeForI = edge; // Copy the edge to a new instance
+                object->vertexList[i].edgeList[object->vertexList[i].edgesNum] = &edge;//should I change vertices to have list of pointers to edge instead?
                 object->vertexList[i].edgesNum += 1;
 
-                Edge_3d *newEdgeForJ = malloc(sizeof(Edge_3d));
-                *newEdgeForJ = edge; // Copy the edge to a new instance
-                object->vertexList[j].edgeList[object->vertexList[j].edgesNum] = *newEdgeForJ;
+                // Edge_3d *newEdgeForJ = (Edge_3d*)malloc(sizeof(Edge_3d));
+                // *newEdgeForJ = edge; // Copy the edge to a new instance
+                object->vertexList[j].edgeList[object->vertexList[j].edgesNum] = &edge;
                 object->vertexList[j].edgesNum += 1;
                 if (edgeNum < maxEdges) {
                     list[edgeNum] = edge;
@@ -276,8 +276,8 @@ Loop *potential_loops(brepObj *object,Orthograpic_set proj){ //Do BFS to find lo
 
             // Find all edges connected to the current edge
             for (int j=0;j<currentEdge->vertices[0]->edgesNum;j++){//Segmentation fault! (has to do wuth above ka if statement) currentEdge->vertices are not there??
-                if(currentEdge->vertices[0]->edgeList[j].loopNum!=0){//segmentation fault (not fixed)
-                    stack[stackIndex] = &(currentEdge->vertices[0]->edgeList[j]); //segmentation fault edgenum of v[0] still coming to be garbage
+                if(currentEdge->vertices[0]->edgeList[j]->loopNum!=0){//segmentation fault (not fixed)
+                    stack[stackIndex] = (currentEdge->vertices[0]->edgeList[j]); //segmentation fault edgenum of v[0] still coming to be garbage
                     stackIndex+=1;
                 }
             }

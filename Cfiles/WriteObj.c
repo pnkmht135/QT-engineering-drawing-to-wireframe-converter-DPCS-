@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "structs.h"
+#include "Writeobj.h"
 
 void saveBrepObj(const brepObj *brep, const char *filename) {
     FILE *file = fopen(filename, "w");

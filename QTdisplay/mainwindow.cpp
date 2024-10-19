@@ -3,7 +3,7 @@
 #include "../Cfiles/structs.h"
 #include "../Cfiles/buildBREP.h"
 #include "../Cfiles/jsonify.h"
-#include "../Cfiles/Writeobj.h"
+#include "../Cfiles/WriteObj.h"
 #include <QPainter>
 #include <qpoint.h>
 #include <QPaintEvent>
@@ -26,13 +26,15 @@ void MainWindow::on_submitGraphs_clicked() {
     this->object.vertexList = nullptr;
     this->object.edgeList = nullptr;
 
+
     // Create three graphs
     Graph graphs[3];
 
     // Function to parse input and create a graph
-    auto createGraph = [&](QPlainTextEdit* vertexInput, QPlainTextEdit* edgeInput, Graph& graph) {
+    auto createGraph = [&](QPlainTextEdit* vertexInput, QPlainTextEdit* edgeInput,Graph& graph) {
         QString vertexText = vertexInput->toPlainText();
         QString edgeText = edgeInput->toPlainText();
+
 
         // Split the vertex input by new line for multiple vertices
         QStringList vertexList = vertexText.split("\n", Qt::SkipEmptyParts);
@@ -106,6 +108,10 @@ void MainWindow::on_submitGraphs_clicked() {
     ortho_edges(&(this->object),orthoset,ref);
     Loop *loops=potential_loops(&(this->object),orthoset);
     face_Maker(&(this->object),orthoset,loops);
+
+
+    saveBrepObj(&(this->object), ui->fileName->text().toStdString().c_str());
+    // saveBrepObj(this->object,ui->fileName);
 
     // Refresh the display
     this->update();

@@ -18,7 +18,7 @@ typedef struct {
     float coords[3];
 
     int edgesNum; //how many edges is the vertex associated with
-    Edge_3d *edgeList; //list of associated edges
+    Edge_3d **edgeList; //list of associated edges
     
     brepObj *object;
 }Vertex_3d;
