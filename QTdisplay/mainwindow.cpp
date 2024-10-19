@@ -10,9 +10,6 @@
 #include <stdlib.h>
 #include <QRegularExpression>
 
-// QLocale::setDefault(QLocale(QLocale::C));
-// QLocale::setDefault(QLocale::c()); // Use the default "C" locale which uses '.' as the decimal separator
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -109,9 +106,25 @@ void MainWindow::on_submitGraphs_clicked() {
     Loop *loops=potential_loops(&(this->object),orthoset);
     face_Maker(&(this->object),orthoset,loops);
 
+    for (int i=0;i<object.loopNum;i++){
+        for (int j=0;j<object.loopList[i].size;j++){
+            qDebug() << "("
+                     << object.loopList[i].edgeList[j].vertices[0]->coords[0] << ", "
+                     << object.loopList[i].edgeList[j].vertices[0]->coords[1] << ", "
+                     << object.loopList[i].edgeList[j].vertices[0]->coords[2] << ")";
+        }
+    }
 
-    saveBrepObj(&(this->object), ui->fileName->text().toStdString().c_str());
-    // saveBrepObj(this->object,ui->fileName);
+    QString filename = ui->fileName->text();
+    if (!filename.endsWith(".obj", Qt::CaseInsensitive)) {
+        filename += ".obj"; // Append .obj if not already present
+    }
+
+    // if (!filename.isEmpty()) {
+    //     saveBrepObj(&this->object, filename.toStdString().c_str());
+    // } else {
+    //     qDebug() << "Filename is empty.";
+    // }
 
     // Refresh the display
     this->update();

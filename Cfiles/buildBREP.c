@@ -33,14 +33,14 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
         for (int j=0;j<proj.projections[1].vertexNum;j++){//loop through yz elements
             if (yz[j].coords[0]==y){ //If it has same y coord as the point in xy, we add it as an interest point
                 temp1[n]=j; //temp1[n] stores the index of the vertex of interest
-                printf("i %d",j);
+                // printf("i %d",j);
                 n+=1;
             }
         }
         for (int j=0;j<proj.projections[2].vertexNum;j++){//loop though xz elements
             if (xz[j].coords[0]==x){ //Ig it has the same x coord as the point in xy, we add it as a point of interest
                 temp2[m]=j; //temp2[m] stores the index of the vertex of interest
-                printf("j %d",j);
+                // printf("j %d",j);
                 m+=1;
             }
         }
@@ -55,7 +55,7 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
                     list[vertNum3d].coords[2]=yz[temp1[j]].coords[1];
     // store corresponding graph points for future reference when creating 3d edges
                      if (vertNum3d < proj.projections[0].vertexNum * proj.projections[1].vertexNum) {
-                    printf("v1:%d %d v2:%d %d v3%d %d",xy[i].coords[0],xy[i].coords[1],yz[temp1[j]].coords[0],yz[temp1[j]].coords[1],xz[temp2[k]].coords[0],xz[temp1[k]].coords[1]);
+                    // printf("v1:%d %d v2:%d %d v3%d %d",xy[i].coords[0],xy[i].coords[1],yz[temp1[j]].coords[0],yz[temp1[j]].coords[1],xz[temp2[k]].coords[0],xz[temp1[k]].coords[1]);
                     reference[vertNum3d][0]=&xy[i];
                     reference[vertNum3d][1]=&yz[temp1[j]];//hmmmmm
                     reference[vertNum3d][2]=&xz[temp2[k]];//hmmmmm
@@ -91,7 +91,7 @@ int edgeExists(Vertex_2d v1,Vertex_2d v2) {
         return 1;
     }
     for (int i=0;i<v1.edgesNum;i++){
-        printf("v1: edgesNum=%d, edgeList[i]=%d %d, i=%d\n", v1.edgesNum, v1.edgeList[i].vertices[1].coords[0],v1.edgeList[i].vertices[1].coords[1],i);
+        // printf("v1: edgesNum=%d, edgeList[i]=%d %d, i=%d\n", v1.edgesNum, v1.edgeList[i].vertices[1].coords[0],v1.edgeList[i].vertices[1].coords[1],i);
         if (v1.edgeList && i < v1.edgesNum){
         if (vertexEqual(v2,(v1.edgeList[i].vertices[0]))||vertexEqual(v2,(v1.edgeList[i].vertices[1]))){//seg fault
             return 1;
@@ -220,11 +220,7 @@ int areEdgesCoplanar(Edge_3d line1, Edge_3d line2, Edge_3d line3) {
     float d1[] = {line1.vertices[1]->coords[0] - line1.vertices[0]->coords[0], line1.vertices[1]->coords[1] - line1.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line1.vertices[0]->coords[2]};
     float d2[] = {line2.vertices[1]->coords[0] - line2.vertices[0]->coords[0], line2.vertices[1]->coords[1] - line2.vertices[0]->coords[1], line2.vertices[1]->coords[0] - line2.vertices[0]->coords[2]};
     float d3[] = {line3.vertices[1]->coords[0] - line3.vertices[0]->coords[0], line3.vertices[1]->coords[1] - line3.vertices[0]->coords[1], line1.vertices[1]->coords[0] - line3.vertices[0]->coords[2]};
-    // Point d2 = {line2.end.x - line2.start.x, line2.end.y - line2.start.y, line2.end.z - line2.start.z};
-    // Point d3 = {line3.end.x - line3.start.x, line3.end.y - line3.start.y, line3.end.z - line3.start.z};
 
-    // Vector from line1.start to line2.start
-    // float vAC[] = {line2.start.x - line1.start.x, line2.start.y - line1.start.y, line2.start.z - line1.start.z};
     float vAC[] = {line2.vertices[0]->coords[0] - line1.vertices[0]->coords[0], line2.vertices[0]->coords[1] - line1.vertices[0]->coords[1], line2.vertices[0]->coords[0] - line1.vertices[0]->coords[2]};
 
     // Calculate the scalar triple product (determinant)

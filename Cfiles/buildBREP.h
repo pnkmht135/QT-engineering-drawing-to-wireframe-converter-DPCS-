@@ -15,6 +15,8 @@ int areEdgesCoplanar(Edge_3d line1, Edge_3d line2, Edge_3d line3);
 
 Loop *potential_loops(brepObj *object,Orthograpic_set proj);
 
+bool vertexEqual3d (Vertex_3d v1,Vertex_3d v2);
+
 void face_Maker(brepObj *object,Orthograpic_set proj, Loop *loops);
 
 #ifdef __cplusplus

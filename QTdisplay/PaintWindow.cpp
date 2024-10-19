@@ -1,6 +1,8 @@
 #include "PaintWindow.h"
 #include "../Cfiles/structs.h"
+#include "../Cfiles/buildBREP.h"
 #include <cmath>
+#include <QPainterPath>
 
 PaintWindow::PaintWindow(QWidget *parent)
     : QMainWindow(parent) {}
@@ -25,13 +27,63 @@ void PaintWindow::paintEvent(QPaintEvent *event)
         Vertex_3d* vStart = edge.vertices[0];
         Vertex_3d* vEnd = edge.vertices[1];
 //change the method for displaying it, look into weak projection
-        QPoint startPoint(-1 * (vStart->coords[0]+vStart->coords[2]*0.5)+500, 1 * (vStart->coords[1]+vStart->coords[2]*0.25)+300);
-        QPoint endPoint(-1 * (vEnd->coords[0]+vEnd->coords[2]*0.5)+500, 1 * (vEnd->coords[1]+vEnd->coords[2]*0.25)+300);
+        QPoint startPoint(-1 * (vStart->coords[0]-vStart->coords[2]*0.5)+500, -1 * (vStart->coords[1]+vStart->coords[2]*0.25)+500);
+        QPoint endPoint(-1 * (vEnd->coords[0]-vEnd->coords[2]*0.5)+500, -1 * (vEnd->coords[1]+vEnd->coords[2]*0.25)+500);
 
-        qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
+        // qDebug() << "Drawing line from" << startPoint << "to" << endPoint; // Debug line
 
         painter.drawLine(startPoint, endPoint);
     }
 
-    // painter.drawLine(10, 10, 100, 100); // Test line
+    // // Loop through faces and create RenderAreas
+    // for (int f = 0; f < object.faceNum; f++) {
+    //     Face face = object.faceList[f]; // Assuming your face structure has the necessary data
+    //     Edge_3d lastedge;
+    //     QPainterPath facePath;
+    //     int s;
+    //     int t;
+    //     QPoint endPoint;
+    //     for (int l = 0; l < face.size; l++) {
+    //         Loop loop = face.list[l];
+    //         for (int e = 0; e < loop.size; e++) {
+    //             Edge_3d edge = loop.edgeList[e];
+    //             // Convert vertices to screen coordinates
+    //             if (e>0){
+    //                 if (vertexEqual3d(*edge.vertices[0],*lastedge.vertices[t])){
+    //                     int s=0;
+    //                     int t=1;
+    //                 }
+    //                 else{int s=1; int t=0;}
+    //             // QPoint startPoint(-1 * (edge.vertices[s]->coords[0] - edge.vertices[s]->coords[2] * 0.5) + 500,
+    //             //                   -1 * (edge.vertices[s]->coords[1] + edge.vertices[s]->coords[2] * 0.25) + 500);
+    //             QPoint endPoint(-1 * (edge.vertices[t]->coords[0] - edge.vertices[t]->coords[2] * 0.5) + 500,
+    //                             -1 * (edge.vertices[t]->coords[1] + edge.vertices[t]->coords[2] * 0.25) + 500);
+    //             }
+    //             else {
+    //                 QPoint startPoint(-1 * (edge.vertices[0]->coords[0] - edge.vertices[0]->coords[2] * 0.5) + 500,
+    //                                   -1 * (edge.vertices[0]->coords[1] + edge.vertices[0]->coords[2] * 0.25) + 500);
+    //                 QPoint endPoint(-1 * (edge.vertices[1]->coords[0] - edge.vertices[1]->coords[2] * 0.5) + 500,
+    //                                 -1 * (edge.vertices[1]->coords[1] + edge.vertices[1]->coords[2] * 0.25) + 500);
+    //                 facePath.moveTo(startPoint);
+    //             }
+
+    //             // if (e == 0) {
+    //             //     facePath.moveTo(startPoint); // Start the path at the first point
+    //             // }
+    //             facePath.lineTo(endPoint); // Draw lines to each vertex
+
+    //             Edge_3d lastedge = loop.edgeList[e];
+    //         }
+    //         facePath.closeSubpath(); // Close the loop
+    //     }
+
+    //     // Create a RenderArea for this face
+    //     RenderArea* renderArea = new RenderArea(facePath, this);
+
+        // // Optionally, manage layout for renderArea if using layouts
+        // renderArea->setParent(this); // Set parent
+        // renderArea->resize(300, 300); // Resize as needed
+        // renderArea->show(); // Show the widget
+    // }
 }
+
