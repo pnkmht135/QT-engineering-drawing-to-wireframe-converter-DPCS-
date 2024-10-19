@@ -228,7 +228,7 @@
 R,0,1,0,0</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="Transfor">
+   <widget class="QPushButton" name="Transform">
     <property name="geometry">
      <rect>
       <x>530</x>

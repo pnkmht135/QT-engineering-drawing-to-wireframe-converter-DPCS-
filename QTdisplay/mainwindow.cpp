@@ -133,6 +133,50 @@ void MainWindow::on_submitGraphs_clicked() {
     paintWindow->show(); // Show the new window
 }
 
+void MainWindow::on_Transform_clicked() {
+    if (!this->object.vertexList){
+        qDebug() << "Please submit an object.";
+        return;
+    }
+    auto transformation = [&](QPlainTextEdit* transformations, brepObj* object) {
+        QString transText = transformations->toPlainText();
+
+
+        // Split the vertex input by new line for multiple vertices
+        QStringList transList = transText.split("\n", Qt::SkipEmptyParts);
+        transList.size();
+
+        // Fill the vertex list
+        for (int i = 0; i < transList.size(); ++i) {
+            QStringList instructions = transList[i].split(",");
+                if (instructions[0] == 'T' && instructions.size() == 4) {
+                    double dx = 100 * instructions[1].toDouble();
+                    double dy = 100 * instructions[2].toDouble();
+                    double dz = 100 * instructions[3].toDouble();
+
+                    // Apply translation to each vertex
+                    for (int j = 0; j < object->vertexNum; j++) {
+                        object->vertexList[j].coords[0] += dx;
+                        object->vertexList[j].coords[1] += dy;
+                        object->vertexList[j].coords[2] += dz;
+                    }
+                }
+                if (instructions[0]=='R' && instructions.size()==5){
+                    //add rotation matrix stuff
+                }
+                else{
+                    qDebug() << "Please submit a valid transformation.";
+                }
+            }
+        };
+
+    transformation(ui->transformations,&this->object);
+    this->update();
+    // After creating the graphs, open the paint window and set the graph data
+    paintWindow->setObjectData(this->object); // Pass the created graphs
+    paintWindow->show();
+}
+
 MainWindow::~MainWindow()
 {
     delete ui;

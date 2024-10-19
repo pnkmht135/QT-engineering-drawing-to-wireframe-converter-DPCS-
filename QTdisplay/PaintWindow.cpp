@@ -19,9 +19,9 @@ void PaintWindow::paintEvent(QPaintEvent *event)
 
     painter.setPen(QPen(Qt::black, 3)); // Set pen color and width
 
-    qDebug() << "Paint event triggered";
-    qDebug() << "Number of edges:" << object.edgeNum;
-    qDebug() << "Number of vertices:" << object.vertexNum;
+    // qDebug() << "Paint event triggered";
+    // qDebug() << "Number of edges:" << object.edgeNum;
+    // qDebug() << "Number of vertices:" << object.vertexNum;
     for (int i = 0; i < object.edgeNum; i++) {
         Edge_3d edge = object.edgeList[i];
         Vertex_3d* vStart = edge.vertices[0];
