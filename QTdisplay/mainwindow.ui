@@ -219,15 +219,17 @@
      <rect>
       <x>530</x>
       <y>70</y>
-      <width>111</width>
+      <width>121</width>
       <height>211</height>
      </rect>
     </property>
     <property name="plainText">
-     <string>T,0,0,0
-R,0,1,0,0
+     <string>T,0.5,0.5,0
+R,0.577,0.577,0.577,0.2
+S,1
 T,x,y,x (for translation)
-R,unitvector(axis), degrees (for Rotation)</string>
+R,unitvector(axis), angle (for Rotation)
+S,scaleFactor (for scaling)</string>
     </property>
    </widget>
    <widget class="QPushButton" name="Transform">
@@ -235,7 +237,7 @@ R,unitvector(axis), degrees (for Rotation)</string>
      <rect>
       <x>530</x>
       <y>300</y>
-      <width>111</width>
+      <width>121</width>
       <height>18</height>
      </rect>
     </property>
@@ -259,14 +261,14 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QPlainTextEdit" name="slicingSpecs">
     <property name="geometry">
      <rect>
-      <x>660</x>
+      <x>670</x>
       <y>70</y>
       <width>111</width>
       <height>211</height>
      </rect>
     </property>
     <property name="plainText">
-     <string>xcoefficeint,ycoefficient,zcoefficent,RHS,keptSide</string>
+     <string>a,b,c,d,0/1</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_10">
@@ -298,20 +300,20 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QPushButton" name="Slice">
     <property name="geometry">
      <rect>
-      <x>660</x>
+      <x>670</x>
       <y>300</y>
       <width>111</width>
       <height>18</height>
      </rect>
     </property>
     <property name="text">
-     <string>Work in progress</string>
+     <string>Slice</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_9">
     <property name="geometry">
      <rect>
-      <x>660</x>
+      <x>670</x>
       <y>50</y>
       <width>121</width>
       <height>16</height>
@@ -324,10 +326,10 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QLabel" name="label_11">
     <property name="geometry">
      <rect>
-      <x>530</x>
+      <x>520</x>
       <y>330</y>
-      <width>241</width>
-      <height>16</height>
+      <width>261</width>
+      <height>20</height>
      </rect>
     </property>
     <property name="text">
@@ -337,10 +339,10 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QLabel" name="label_12">
     <property name="geometry">
      <rect>
-      <x>530</x>
-      <y>340</y>
-      <width>241</width>
-      <height>16</height>
+      <x>520</x>
+      <y>350</y>
+      <width>261</width>
+      <height>20</height>
      </rect>
     </property>
     <property name="text">
@@ -350,10 +352,10 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QLabel" name="label_13">
     <property name="geometry">
      <rect>
-      <x>530</x>
-      <y>360</y>
-      <width>241</width>
-      <height>16</height>
+      <x>520</x>
+      <y>390</y>
+      <width>261</width>
+      <height>20</height>
      </rect>
     </property>
     <property name="text">
@@ -363,10 +365,10 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QLabel" name="label_14">
     <property name="geometry">
      <rect>
-      <x>530</x>
-      <y>370</y>
-      <width>241</width>
-      <height>16</height>
+      <x>520</x>
+      <y>410</y>
+      <width>261</width>
+      <height>20</height>
      </rect>
     </property>
     <property name="text">
@@ -376,10 +378,10 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QLabel" name="label_15">
     <property name="geometry">
      <rect>
-      <x>530</x>
-      <y>380</y>
-      <width>241</width>
-      <height>16</height>
+      <x>520</x>
+      <y>430</y>
+      <width>251</width>
+      <height>20</height>
      </rect>
     </property>
     <property name="text">
@@ -389,10 +391,10 @@ R,unitvector(axis), degrees (for Rotation)</string>
    <widget class="QLabel" name="label_16">
     <property name="geometry">
      <rect>
-      <x>530</x>
-      <y>390</y>
-      <width>241</width>
-      <height>16</height>
+      <x>520</x>
+      <y>450</y>
+      <width>251</width>
+      <height>20</height>
      </rect>
     </property>
     <property name="text">

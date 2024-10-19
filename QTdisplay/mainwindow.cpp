@@ -150,6 +150,14 @@ void MainWindow::on_Transform_clicked() {
         // Fill the vertex list
         for (int i = 0; i < transList.size(); ++i) {
             QStringList instructions = transList[i].split(",");
+            if (instructions[0] == 'S' && instructions.size() == 2){
+                double s=instructions[1].toDouble();
+                for (int j = 0; j < object->vertexNum; j++) {
+                    object->vertexList[j].coords[0]= s*object->vertexList[j].coords[0];
+                    object->vertexList[j].coords[1]= s*object->vertexList[j].coords[1];
+                    object->vertexList[j].coords[2]= s*object->vertexList[j].coords[2];
+                }
+            }
                 if (instructions[0] == 'T' && instructions.size() == 4) {
                     double dx = 100 * instructions[1].toDouble();
                     double dy = 100 * instructions[2].toDouble();
@@ -281,7 +289,9 @@ void MainWindow::on_Slice_clicked() {
                         newVnum++;
                     }
                 }
-                free(object->)
+                free(object->vertexList);
+                object->vertexList=newList;
+                object->vertexNum=newVnum;
             }
             else{
                 qDebug() << "Please submit a valid transformation.";

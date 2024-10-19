@@ -29,6 +29,7 @@ private:
 private slots:
     void on_submitGraphs_clicked();
     void on_Transform_clicked();
+    void on_Slice_clicked();
 };
 
 #endif // MAINWINDOW_H
