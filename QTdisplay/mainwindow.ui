@@ -225,7 +225,9 @@
     </property>
     <property name="plainText">
      <string>T,0,0,0
-R,0,1,0,0</string>
+R,0,1,0,0
+T,x,y,x (for translation)
+R,unitvector(axis), degrees (for Rotation)</string>
     </property>
    </widget>
    <widget class="QPushButton" name="Transform">
@@ -264,7 +266,7 @@ R,0,1,0,0</string>
      </rect>
     </property>
     <property name="plainText">
-     <string>Bithc</string>
+     <string>xcoefficeint,ycoefficient,zcoefficent,RHS,keptSide</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_10">
@@ -303,7 +305,7 @@ R,0,1,0,0</string>
      </rect>
     </property>
     <property name="text">
-     <string>Slice</string>
+     <string>Work in progress</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_9">
@@ -317,6 +319,84 @@ R,0,1,0,0</string>
     </property>
     <property name="text">
      <string>Input Slicing Specifications</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_11">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>330</y>
+      <width>241</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>For rotation enter specifications for a unit vector ux,uy,uz</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_12">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>340</y>
+      <width>241</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>such that ux^2+uy^2+uz^2 =1 (with accuracy of 0.01)</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_13">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>360</y>
+      <width>241</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>For slicing, enter the scalar values of a,b,c and d such that</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_14">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>370</y>
+      <width>241</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>a*x+b*y+c*z=d describes the slicing plane</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_15">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>380</y>
+      <width>241</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Then enter 0 or 1 to decide if the part of the object such </string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_16">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>390</y>
+      <width>241</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>a*x+b*y+c*z&lt;d is kept (0) or a*x+b*y+c*z&gt;d is kept</string>
     </property>
    </widget>
   </widget>

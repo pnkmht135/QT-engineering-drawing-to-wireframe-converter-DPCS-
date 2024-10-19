@@ -167,6 +167,10 @@ void MainWindow::on_Transform_clicked() {
                     double ux= instructions[1].toDouble();
                     double uy= instructions[2].toDouble();
                     double uz= instructions[3].toDouble();
+                    if(1-(ux*ux+uy*uy+uz*uz)>0.01){ //check that a unit vector is entered
+                        qDebug() << "Please submit a valid transformation.";
+                        continue;
+                    }
                     double deg=instructions[4].toDouble();
                     double cos0=cos(deg);
                     double sin0=sin(deg);
@@ -185,6 +189,105 @@ void MainWindow::on_Transform_clicked() {
                 }
             }
         };
+
+    transformation(ui->transformations,&this->object);
+    this->update();
+    // After creating the graphs, open the paint window and set the graph data
+    paintWindow->setObjectData(this->object); // Pass the created graphs
+    paintWindow->show();
+}
+
+void MainWindow::on_Slice_clicked() {
+    if (!this->object.vertexList){
+        qDebug() << "Please submit an object.";
+        return;
+    }
+    auto transformation = [&](QPlainTextEdit* plane, brepObj* object) {
+        QString sliceText = plane->toPlainText();
+        Vertex_3d* newList=(Vertex_3d*)malloc(sizeof(Vertex_3d)*object->vertexNum*object->vertexNum);
+        int newVnum=0;
+
+        // Split the vertex input by new line for multiple vertices
+        QStringList sliceList = sliceText.split("\n", Qt::SkipEmptyParts);
+
+        // Fill the vertex list
+        for (int i = 0; i < sliceList.size(); ++i) {
+            QStringList specs = sliceList[i].split(",");
+            double a=specs[0].toDouble();
+            double b=specs[0].toDouble();
+            double c=specs[0].toDouble();
+            double d=specs[0].toDouble();
+            bool kept = (specs[0].toInt() == 1);
+            if(sliceList[i].size()==5){
+                for(int j=0; j<object->vertexNum;j++){
+                    double x=object->vertexList[j].coords[0];
+                    double y=object->vertexList[j].coords[1];
+                    double z=object->vertexList[j].coords[2];
+
+                    if (kept==a*x+b*y+c*z<d){//vertex is to be discarded
+                        for (int k=0;k<object->vertexList[j].edgesNum;k++){
+                            Vertex_3d* other;
+                            int oth;
+                            if (vertexEqual3d(object->vertexList[j],*object->vertexList[j].edgeList[k]->vertices[0])){
+                                other=object->vertexList[j].edgeList[k]->vertices[1];
+                                oth=1;
+                            }else{ other=object->vertexList[j].edgeList[k]->vertices[0];
+                                oth=0;
+                            }
+                            double x1=object->vertexList[j].edgeList[k]->vertices[0]->coords[0];
+                            double y1=object->vertexList[j].edgeList[k]->vertices[0]->coords[1];
+                            double z1=object->vertexList[j].edgeList[k]->vertices[0]->coords[2];
+
+                            if(kept==a*x1+b*y1+c*z1<d){
+                                continue;
+                            }
+                            double dx=x1-x;
+                            double dy=y1-y;
+                            double dz=z1-z;
+                            double denominator = a * dx + b * dy + c * dz;
+
+                            if (denominator == 0) {
+                                // The line is parallel to the plane, no intersection. should not happed
+                                continue;
+                            }
+                            double t = (d - (a * x + b *y + c *z)) / denominator;
+                            Vertex_3d* New=(Vertex_3d*)malloc(sizeof(Vertex_3d));
+                            New->coords[0]=x+t*dx;
+                            New->coords[1]=y+t*dy;
+                            New->coords[2]=z+t*dz;
+                            // New->edgesNum=0;
+                            // New->edgeList=(Edge_3d**)malloc(sizeof(Edge_3d*)*object->vertexList[j].edgesNum*object->vertexList[j].edgesNum);
+
+                            New->edgesNum=object->vertexList[j].edgesNum;
+                            New->edgeList=object->vertexList[j].edgeList;
+                            // for (int n=0;n<New->edgesNum;n++){//Basically move point onto the slicing plane.
+                                // if(vertexEqual3d(object->vertexList[j],*object->vertexList[j].edgeList[n]->vertices[0])){
+                                    // object->vertexList[j].edgeList[n]->vertices[0]=New;
+                                    // oth=0;
+                                // }else{
+                                    // object->vertexList[j].edgeList[n]->vertices[1]=New;
+                                    // oth=1;
+                                // }//see if edge should be deleted or not
+                                // double x1=object->vertexList[j].edgeList[k]->vertices[0]->coords[0];
+                                // double y1=object->vertexList[j].edgeList[k]->vertices[0]->coords[1];
+                                // double z1=object->vertexList[j].edgeList[k]->vertices[0]->coords[2];
+                            // }
+                            newList[newVnum]=*New;
+                            newVnum++;
+
+                        }
+                    }else{
+                        newList[newVnum]=object->vertexList[j];
+                        newVnum++;
+                    }
+                }
+                free(object->)
+            }
+            else{
+                qDebug() << "Please submit a valid transformation.";
+            }
+        }
+    };
 
     transformation(ui->transformations,&this->object);
     this->update();
