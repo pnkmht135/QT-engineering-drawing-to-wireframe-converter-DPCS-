@@ -74,7 +74,7 @@ Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty 
 }
 
 bool vertexEqual (Vertex_2d v1,Vertex_2d v2){
-    if (v1.coords[0] == v2.coords[0] && v1.coords[1] == v2.coords[1]){
+    if ((v1.coords[0]-v2.coords[0]<0.01&&v1.coords[0]-v2.coords[0]>-0.01) && (v1.coords[1]-v2.coords[1]<0.01&&v1.coords[1]-v2.coords[1]>-0.01)){
         return 1;
     }
     return 0;
