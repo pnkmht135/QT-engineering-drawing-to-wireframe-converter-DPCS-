@@ -17,8 +17,8 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets LinguistTools)
 
 set(TS_FILES untitled_en_IN.ts)
 
-set(CJSON_DIR ../cJSON)  # Adjust the path as needed
-set(CJSON_SOURCES ${CJSON_DIR}/cJSON.c)
+# set(CJSON_DIR ../cJSON)  # Adjust the path as needed
+# set(CJSON_SOURCES ${CJSON_DIR}/cJSON.c)
 
 set(PROJECT_SOURCES
     main.cpp
@@ -30,9 +30,9 @@ set(PROJECT_SOURCES
         ../Cfiles/structs.h
         # ../Cfiles/jsonify.c
         # ../Cfiles/jsonify.h
-        ../Cfiles/WriteObj.c
-        ../Cfiles/WriteObj.h
-        ${CJSON_SOURCES}
+        # ../Cfiles/WriteObj.c
+        # ../Cfiles/WriteObj.h
+        # ${CJSON_SOURCES}
         ${TS_FILES}
 )
 

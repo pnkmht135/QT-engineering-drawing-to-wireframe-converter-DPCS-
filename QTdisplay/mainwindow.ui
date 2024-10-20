@@ -17,8 +17,8 @@
    <widget class="QPushButton" name="submitGraphs">
     <property name="geometry">
      <rect>
-      <x>40</x>
-      <y>500</y>
+      <x>200</x>
+      <y>450</y>
       <width>141</width>
       <height>18</height>
      </rect>
@@ -206,20 +206,20 @@
    <widget class="QLabel" name="label_7">
     <property name="geometry">
      <rect>
-      <x>50</x>
-      <y>520</y>
+      <x>210</x>
+      <y>470</y>
       <width>211</width>
       <height>20</height>
      </rect>
     </property>
     <property name="text">
-     <string>Can take input of up to 2dp</string>
+     <string/>
     </property>
    </widget>
    <widget class="QPlainTextEdit" name="transformations">
     <property name="geometry">
      <rect>
-      <x>520</x>
+      <x>550</x>
       <y>70</y>
       <width>121</width>
       <height>211</height>
@@ -237,7 +237,7 @@ S,scaleFactor (for scaling)</string>
    <widget class="QPushButton" name="Transform">
     <property name="geometry">
      <rect>
-      <x>520</x>
+      <x>550</x>
       <y>300</y>
       <width>121</width>
       <height>18</height>
@@ -250,7 +250,7 @@ S,scaleFactor (for scaling)</string>
    <widget class="QLabel" name="label_8">
     <property name="geometry">
      <rect>
-      <x>530</x>
+      <x>560</x>
       <y>50</y>
       <width>91</width>
       <height>16</height>
@@ -258,32 +258,6 @@ S,scaleFactor (for scaling)</string>
     </property>
     <property name="text">
      <string>Input Transformations:</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_10">
-    <property name="geometry">
-     <rect>
-      <x>60</x>
-      <y>460</y>
-      <width>161</width>
-      <height>20</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Enter name for your image:</string>
-    </property>
-   </widget>
-   <widget class="QLineEdit" name="fileName">
-    <property name="geometry">
-     <rect>
-      <x>230</x>
-      <y>460</y>
-      <width>131</width>
-      <height>20</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>myObject</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_11">
@@ -296,7 +270,7 @@ S,scaleFactor (for scaling)</string>
      </rect>
     </property>
     <property name="text">
-     <string>For rotation enter specifications for a unit vector ux,uy,uz</string>
+     <string>For rotation enter specs for a unit vector ux,uy,uz</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_12">
@@ -309,14 +283,14 @@ S,scaleFactor (for scaling)</string>
      </rect>
     </property>
     <property name="text">
-     <string>such that ux^2+uy^2+uz^2 =1 (with accuracy of 0.01)</string>
+     <string>such that ux^2+uy^2+uz^2 =1 </string>
     </property>
    </widget>
    <widget class="QPushButton" name="Save">
     <property name="geometry">
      <rect>
-      <x>390</x>
-      <y>460</y>
+      <x>210</x>
+      <y>480</y>
       <width>121</width>
       <height>18</height>
      </rect>
@@ -325,69 +299,17 @@ S,scaleFactor (for scaling)</string>
      <string>Save image</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="Project">
-    <property name="geometry">
-     <rect>
-      <x>650</x>
-      <y>150</y>
-      <width>121</width>
-      <height>18</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Project</string>
-    </property>
-   </widget>
-   <widget class="QPlainTextEdit" name="plane">
-    <property name="geometry">
-     <rect>
-      <x>650</x>
-      <y>100</y>
-      <width>121</width>
-      <height>41</height>
-     </rect>
-    </property>
-    <property name="plainText">
-     <string>a,b,c,d</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_9">
-    <property name="geometry">
-     <rect>
-      <x>660</x>
-      <y>80</y>
-      <width>101</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Input projection plane</string>
-    </property>
-   </widget>
    <widget class="QLabel" name="label_13">
     <property name="geometry">
      <rect>
-      <x>650</x>
-      <y>170</y>
-      <width>91</width>
+      <x>510</x>
+      <y>370</y>
+      <width>261</width>
       <height>20</height>
      </rect>
     </property>
     <property name="text">
-     <string>Projection plane is:</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_14">
-    <property name="geometry">
-     <rect>
-      <x>650</x>
-      <y>190</y>
-      <width>91</width>
-      <height>20</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>ax+by+cz=d</string>
+     <string>(with accuracy of 0.01)</string>
     </property>
    </widget>
   </widget>

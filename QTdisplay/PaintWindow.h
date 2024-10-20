@@ -13,7 +13,7 @@ class PaintWindow : public QMainWindow {
 public:
     explicit PaintWindow(QWidget *parent = nullptr);
     void setObjectData(const brepObj& obj);
-    void savePng(QString name);
+    void savePng();
 
 protected:
     void paintEvent(QPaintEvent *event) override;
