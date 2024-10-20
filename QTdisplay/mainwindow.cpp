@@ -10,6 +10,8 @@
 #include <stdlib.h>
 #include <QRegularExpression>
 #include <cmath>
+#include <iostream>
+using namespace std;
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -53,16 +55,24 @@ void MainWindow::on_submitGraphs_clicked() {
         // Handle edges
         QStringList edgeList = edgeText.split("\n", Qt::SkipEmptyParts);
         graph.edgeNum = edgeList.size();
-        graph.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * graph.edgeNum);
+        graph.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * graph.edgeNum*2);
+
+        Edge_2d *dots=(Edge_2d*)malloc(sizeof(Edge_2d) * graph.edgeNum);
+        Vertex_2d** refdots=(Vertex_2d**)malloc(sizeof(Vertex_2d*)* graph.edgeNum *2);
+        int numdots=0;
 
         // Fill the edge list
         for (int i = 0; i < graph.edgeNum; ++i) {
             // Remove parentheses and split by comma
             QString edgeLine = edgeList[i].remove(QRegularExpression("[()]"));
+            // if (edgeLine.size()!=4){
+            //     cout<<"Input Valid edge.";
+            //     continue;
+            // }
             QStringList vertices = edgeLine.split(",", Qt::SkipEmptyParts);
             int vIndex1 = -1, vIndex2 = -1;
 
-            // Find the indices of the vertices
+            // Find the correspoinding vertices of the edge
             for (int j = 0; j < graph.vertexNum; ++j) {
                 if (graph.vertexList[j].coords[0] == vertices[0].toDouble()*100 &&
                     graph.vertexList[j].coords[1] == vertices[1].toDouble()*100) {
@@ -75,13 +85,33 @@ void MainWindow::on_submitGraphs_clicked() {
             }
 
             if (vIndex1 >= 0 && vIndex2 >= 0) {
-                graph.edgeList[i] = {{graph.vertexList[vIndex1], graph.vertexList[vIndex2]}, 0, &graph};
+                graph.edgeList[i] = {{graph.vertexList[vIndex1], graph.vertexList[vIndex2]},0, &graph};
                 graph.vertexList[vIndex1].edgeList[graph.vertexList[vIndex1].edgesNum++] = graph.edgeList[i];
                 graph.vertexList[vIndex2].edgeList[graph.vertexList[vIndex2].edgesNum++] = graph.edgeList[i];
-            } else {
-                qDebug() << "Edge vertices not found:" << vertices;
+            }if (vertices[4].toInt()==1){
+                // store dotted edge for handling later incase line got split into dotted and undotted segment
+                dots[numdots].dotted=1;
+                dots[numdots]={{graph.vertexList[vIndex1], graph.vertexList[vIndex2]}, vertices[4].toInt(), &graph};
+                refdots[2*numdots]=&graph.vertexList[vIndex1];
+                refdots[2*numdots+1]=&graph.vertexList[vIndex2];
+                numdots+=1;
             }
+            else {
+                qDebug() << "Edge vertices not found:" << vertices;
+                cout<< "Input valid Edges, edge without vertices found";
+            }      
         };
+        // for (int i=0;i<numdots;i++){
+        //     //loop though all conncted edges ot find colinear edges
+        //     for (int j=0;j<refdots[2*numdots]->edgesNum;j++){
+        //         if (areEdgesCollinear(&dots[numdots],&refdots[2*numdots]->edgeList[j])){
+        //             if (!vertexEqual(*refdots[2*numdots],refdots[2*numdots]->edgeList[j].vertices[0])){
+        //                 graph.edgeList[graph.edgeNum]={{*refdots[2*numdots+1], graph.vertexList[0]},1, &graph};
+        //             }
+        //             else{graph.edgeList[graph.edgeNum]={{*refdots[2*numdots+1], graph.vertexList[1]},1, &graph};}
+        //         }
+        //     }
+        // }
     };
 
     // Create each graph from input
@@ -107,14 +137,14 @@ void MainWindow::on_submitGraphs_clicked() {
     Loop *loops=potential_loops(&(this->object),orthoset);
     face_Maker(&(this->object),orthoset,loops);
 
-    for (int i=0;i<object.loopNum;i++){
-        for (int j=0;j<object.loopList[i].size;j++){
-            qDebug() << "("
-                     << object.loopList[i].edgeList[j].vertices[0]->coords[0] << ", "
-                     << object.loopList[i].edgeList[j].vertices[0]->coords[1] << ", "
-                     << object.loopList[i].edgeList[j].vertices[0]->coords[2] << ")";
-        }
-    }
+    // for (int i=0;i<object.loopNum;i++){
+    //     for (int j=0;j<object.loopList[i].size;j++){
+    //         qDebug() << "("
+    //                  << object.loopList[i].edgeList[j].vertices[0]->coords[0] << ", "
+    //                  << object.loopList[i].edgeList[j].vertices[0]->coords[1] << ", "
+    //                  << object.loopList[i].edgeList[j].vertices[0]->coords[2] << ")";
+    //     }
+    // }
 
     QString filename = ui->fileName->text();
     if (!filename.endsWith(".obj", Qt::CaseInsensitive)) {

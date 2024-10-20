@@ -17,7 +17,11 @@ Loop *potential_loops(brepObj *object,Orthograpic_set proj);
 
 bool vertexEqual3d (Vertex_3d v1,Vertex_3d v2);
 
+bool vertexEqual (Vertex_2d v1,Vertex_2d v2);
+
 void face_Maker(brepObj *object,Orthograpic_set proj, Loop *loops);
+
+int areEdgesCollinear(const Edge_2d *edge1, const Edge_2d *edge2);
 
 #ifdef __cplusplus
 }

@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include "structs.h"
 #include "buildBREP.h"
+#include <math.h>
 // #include "jsonify.h"
 
 Vertex_2d*** ortho_vertexes(Orthograpic_set proj,brepObj *object){//takes empty brep object and filles vertex info
@@ -332,6 +333,23 @@ void face_Maker(brepObj *object,Orthograpic_set proj, Loop *loops){
     object->faceList=list;
     object->faceNum=object->loopNum;
     return;
+}
+
+int areEdgesCollinear(const Edge_2d *edge1, const Edge_2d *edge2) {
+    // Extract the vertices from the edges
+    Vertex_2d v1 = edge1->vertices[0];
+    Vertex_2d v2 = edge1->vertices[1];
+    Vertex_2d v3 = edge2->vertices[0];
+    Vertex_2d v4 = edge2->vertices[1];
+
+    // Calculate the direction vectors for the edges
+    float dx1 = v2.coords[0] - v1.coords[0];
+    float dy1 = v2.coords[1] - v1.coords[1];
+    float dx2 = v4.coords[0] - v3.coords[0];
+    float dy2 = v4.coords[1] - v3.coords[1];
+
+    // Check if the vectors are scalar multiples (using cross product)
+    return fabs(dx1 * dy2 - dy1 * dx2) < 1e-6; // Use a small threshold for comparison
 }
 
 
