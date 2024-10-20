@@ -2,7 +2,7 @@
 #include "./ui_mainwindow.h"
 #include "../Cfiles/structs.h"
 #include "../Cfiles/buildBREP.h"
-#include "../Cfiles/jsonify.h"
+// #include "../Cfiles/jsonify.h"
 #include "../Cfiles/WriteObj.h"
 #include <QPainter>
 #include <qpoint.h>
@@ -46,6 +46,10 @@ void MainWindow::on_submitGraphs_clicked() {
         // Fill the vertex list
         for (int i = 0; i < graph.vertexNum; ++i) {
             QStringList coords = vertexList[i].split(",");
+            if (coords.size()!=2){
+                cout<<"Input Valid edge.";
+                continue;
+            }
             graph.vertexList[i].coords[0] = 100*coords[0].toDouble();
             graph.vertexList[i].coords[1] = 100*coords[1].toDouble();
             graph.vertexList[i].edgesNum = 0; // Initialize edges
@@ -57,21 +61,20 @@ void MainWindow::on_submitGraphs_clicked() {
         graph.edgeNum = edgeList.size();
         graph.edgeList = (Edge_2d*)malloc(sizeof(Edge_2d) * graph.edgeNum*2);
 
-        Edge_2d *dots=(Edge_2d*)malloc(sizeof(Edge_2d) * graph.edgeNum);
-        Vertex_2d** refdots=(Vertex_2d**)malloc(sizeof(Vertex_2d*)* graph.edgeNum *2);
-        int numdots=0;
+        // Edge_2d *dots=(Edge_2d*)malloc(sizeof(Edge_2d) * graph.edgeNum);
+        // Vertex_2d** refdots=(Vertex_2d**)malloc(sizeof(Vertex_2d*)* graph.edgeNum *2);
+        // int numdots=0;
 
         // Fill the edge list
         for (int i = 0; i < graph.edgeNum; ++i) {
             // Remove parentheses and split by comma
             QString edgeLine = edgeList[i].remove(QRegularExpression("[()]"));
-            // if (edgeLine.size()!=4){
-            //     cout<<"Input Valid edge.";
-            //     continue;
-            // }
             QStringList vertices = edgeLine.split(",", Qt::SkipEmptyParts);
             int vIndex1 = -1, vIndex2 = -1;
-
+            if (vertices.size()!=4){
+                cout<<"Input Valid edge.";
+                continue;
+            }
             // Find the correspoinding vertices of the edge
             for (int j = 0; j < graph.vertexNum; ++j) {
                 if (graph.vertexList[j].coords[0] == vertices[0].toDouble()*100 &&
@@ -89,8 +92,8 @@ void MainWindow::on_submitGraphs_clicked() {
                 graph.vertexList[vIndex1].edgeList[graph.vertexList[vIndex1].edgesNum++] = graph.edgeList[i];
                 graph.vertexList[vIndex2].edgeList[graph.vertexList[vIndex2].edgesNum++] = graph.edgeList[i];
             }
-            //if (vertices[4].toInt()==1){
-                // store dotted edge for handling later incase line got split into dotted and undotted segment
+            // if (vertices[4].toInt()==1){
+            //     // store dotted edge for handling later incase line got split into dotted and undotted segment
             //     dots[numdots].dotted=1;
             //     dots[numdots]={{graph.vertexList[vIndex1], graph.vertexList[vIndex2]}, vertices[4].toInt(), &graph};
             //     refdots[2*numdots]=&graph.vertexList[vIndex1];
@@ -99,7 +102,7 @@ void MainWindow::on_submitGraphs_clicked() {
             // }
             else {
                 qDebug() << "Edge vertices not found:" << vertices;
-                cout<< "Input valid Edges, edge without vertices found";
+                cout<< "Input valid Edges Please";
             }      
         };
         // for (int i=0;i<numdots;i++){
@@ -135,15 +138,20 @@ void MainWindow::on_submitGraphs_clicked() {
 
     Vertex_2d*** ref=ortho_vertexes(orthoset,&(this->object));
     ortho_edges(&(this->object),orthoset,ref);
-    Loop *loops=potential_loops(&(this->object),orthoset);
-    face_Maker(&(this->object),orthoset,loops);
+    // Loop *loops=potential_loops(&(this->object),orthoset);
+    // face_Maker(&(this->object),orthoset,loops);
 
     // for (int i=0;i<object.loopNum;i++){
     //     for (int j=0;j<object.loopList[i].size;j++){
-    //         qDebug() << "("
+    //         qDebug() << i << j
+    //                  << "("
     //                  << object.loopList[i].edgeList[j].vertices[0]->coords[0] << ", "
     //                  << object.loopList[i].edgeList[j].vertices[0]->coords[1] << ", "
-    //                  << object.loopList[i].edgeList[j].vertices[0]->coords[2] << ")";
+    //                  << object.loopList[i].edgeList[j].vertices[0]->coords[2] << ")"
+    //                  << "("
+    //                  << object.loopList[i].edgeList[j].vertices[1]->coords[0] << ", "
+    //                  << object.loopList[i].edgeList[j].vertices[1]->coords[1] << ", "
+    //                  << object.loopList[i].edgeList[j].vertices[1]->coords[2] << ")";
     //     }
     // }
 
@@ -235,6 +243,46 @@ void MainWindow::on_Transform_clicked() {
     // After creating the graphs, open the paint window and set the graph data
     paintWindow->setObjectData(this->object); // Pass the created graphs
     paintWindow->show();
+}
+
+void MainWindow::on_Project_clicked() {
+    if (!this->object.vertexList){
+        qDebug() << "Please submit an object.";
+        return;
+    }
+    auto project = [&](QPlainTextEdit* plane, brepObj* object) {
+        QString projText = plane->toPlainText();
+
+        // Split the vertex input by new line for multiple vertices
+        QStringList projList = projText.split("\n", Qt::SkipEmptyParts);
+
+        // Fill the vertex list
+        for (int i = 0; i < projList.size(); ++i) {
+            QStringList specs = projList[i].split(",");
+            double a=specs[0].toDouble();
+            double b=specs[1].toDouble();
+            double c=specs[2].toDouble();
+            double d=specs[3].toDouble();
+            if(projList[i].size()==4){
+                for(int j=0; j<object->vertexNum;j++){
+                    object->vertexList[j] = *projectVertexOntoPlane(&object->vertexList[j], a, b, c, d);
+                }
+            }
+            else{
+                qDebug() << "Please submit a valid transformation.";
+            }
+        }
+    };
+
+    project(ui->plane,&this->object);
+    this->update();
+    // After creating the graphs, open the paint window and set the graph data
+    paintWindow->setObjectData(this->object); // Pass the created graphs
+    paintWindow->show();
+}
+
+void MainWindow::on_Save_clicked(){
+    paintWindow->savePng(ui->fileName->text());
 }
 
 void MainWindow::on_Slice_clicked() {

@@ -3,6 +3,7 @@
 #include "../Cfiles/buildBREP.h"
 #include <cmath>
 #include <QPainterPath>
+#include <QFileDialog>
 
 PaintWindow::PaintWindow(QWidget *parent)
     : QMainWindow(parent) {}
@@ -11,6 +12,23 @@ void PaintWindow::setObjectData(const brepObj& obj) {
     // Store a copy or reference to the object
     this->object = obj; // Assuming m_object is defined in the class
     this->update(); // Request a repaint
+}
+
+void PaintWindow::savePng(QString name)
+{
+    QString path = QFileDialog::getSaveFileName(this, name, "", tr("PNG file (*.png)"));
+
+    if (path.isEmpty())
+        return;
+
+    QImage img(this->size(), QImage::Format_ARGB32);
+    img.fill(Qt::transparent);
+    QPainter painter(&img);
+    this->update();
+    // Render the entire window content into the image
+    this->render(&painter, QPoint(), QRegion(this->rect()));
+
+    img.save(path);
 }
 
 void PaintWindow::paintEvent(QPaintEvent *event)
@@ -42,6 +60,7 @@ void PaintWindow::paintEvent(QPaintEvent *event)
 
         painter.drawLine(startPoint, endPoint);
     }
+
 
     // // Loop through faces and create RenderAreas
     // for (int f = 0; f < object.faceNum; f++) {

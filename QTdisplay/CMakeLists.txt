@@ -28,8 +28,8 @@ set(PROJECT_SOURCES
         ../Cfiles/buildBREP.c
         ../Cfiles/buildBREP.h
         ../Cfiles/structs.h
-        ../Cfiles/jsonify.c
-        ../Cfiles/jsonify.h
+        # ../Cfiles/jsonify.c
+        # ../Cfiles/jsonify.h
         ../Cfiles/WriteObj.c
         ../Cfiles/WriteObj.h
         ${CJSON_SOURCES}

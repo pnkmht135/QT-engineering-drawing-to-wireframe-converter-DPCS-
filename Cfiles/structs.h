@@ -24,7 +24,7 @@ typedef struct {
 }Vertex_3d;
 
 typedef struct Edge_3d{
-    Vertex_3d *vertices[2]; //list of 2 vertex pointers
+    Vertex_3d *vertices[2]; //list of 2 vertex
 
     Loop *loops[2]; //Every edge will be associaged with 2 loops/faces
     int loopNum; //Used to check edge validity 
@@ -94,25 +94,6 @@ typedef struct Graph{
 
 typedef struct {
     Graph projections[3];
-// Assume that the index number of vertex in each graph corresponds to the point label.
-// ok so here the third view is needed for the edges? 
-
-    Vertex_2d X0[3]; //point x0 in all projections
-    Vertex_2d X1[3]; //point x1 in all projections
-    Vertex_2d X2[3]; //point x2 in all projections
-    Vertex_2d X3[3]; //point x3 in all projections
-//each point correspondence is a list of 3 vertexes, one in each projection
-}CorrospondingGraph_set;
-
-typedef struct {
-    Graph projections[3];
-// Assure that the index number of vertex in each graph corresponds to the point label.
-
-    // struct Vertex_2d X0[3]; //point x0 in all projections
-    // struct Vertex_2d X1[3]; //point x1 in all projections
-    // struct Vertex_2d X2[3]; //point x2 in all projections
-    // struct Vertex_2d X3[3]; //point x3 in all projections
-//each point correspondence is a list of 3 vertexes, one in each projection
 }Orthograpic_set;
 
 typedef struct 

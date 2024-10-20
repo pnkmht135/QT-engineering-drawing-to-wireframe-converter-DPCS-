@@ -13,6 +13,7 @@ class PaintWindow : public QMainWindow {
 public:
     explicit PaintWindow(QWidget *parent = nullptr);
     void setObjectData(const brepObj& obj);
+    void savePng(QString name);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -39,7 +40,7 @@ public:
     }
 
     QSize sizeHint() const override {
-        return QSize(300, 300); // Preferred size hint
+        return QSize(850, 600); // Preferred size hint
     }
 
 public slots:

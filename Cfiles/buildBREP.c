@@ -87,7 +87,7 @@ bool vertexEqual3d (Vertex_3d v1,Vertex_3d v2){
     return 0;
 }
 
-int edgeExists(Vertex_2d v1,Vertex_2d v2) {
+float edgeExists(Vertex_2d v1,Vertex_2d v2) {
     if (vertexEqual(v1,v2)==1){
         return 1;
     }
@@ -95,6 +95,9 @@ int edgeExists(Vertex_2d v1,Vertex_2d v2) {
         // printf("v1: edgesNum=%d, edgeList[i]=%d %d, i=%d\n", v1.edgesNum, v1.edgeList[i].vertices[1].coords[0],v1.edgeList[i].vertices[1].coords[1],i);
         if (v1.edgeList && i < v1.edgesNum){
         if (vertexEqual(v2,(v1.edgeList[i].vertices[0]))||vertexEqual(v2,(v1.edgeList[i].vertices[1]))){//seg fault
+                if(v1.edgeList[i].dotted==1){
+                return 1.1;
+                }
             return 1;
         }}//make sure edgelist.vertices is malloced to get rid of
     }
@@ -135,14 +138,25 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
     int edgeNum=0;
     int maxEdges=(object->vertexNum * object->vertexNum);
     Edge_3d *list = (Edge_3d *)malloc(sizeof(Edge_3d) * (maxEdges));
-    Vertex_2d xy;
-    Vertex_2d yz;
-    Vertex_2d xz;
+    double xmax=-10000000;
+    double ymax=-10000000;
+    double zmax=-10000000;
     Vertex_2d xy1;
     Vertex_2d yz1;
     Vertex_2d xz1;
     Vertex_2d* pList;
     Vertex_2d* compList;
+    // for (int i=0;i<object->vertexNum;i++){//for the
+    //     if(object->vertexList[i].coords[0]>xmax){
+    //         xmax=object->vertexList[i].coords[0];
+    //     }
+    //     if(object->vertexList[i].coords[1]>ymax){
+    //         ymax=object->vertexList[i].coords[1];
+    //     }
+    //     if(object->vertexList[i].coords[2]>zmax){
+    //         zmax=object->vertexList[i].coords[2];
+    //     }
+    // }
     for (int i=0;i<object->vertexNum;i++){
         //TRY HAVE BREP OBJECT HAVE OTHROSET AS PART OF IT?????
         Vertex_2d* pList=find_Projections(proj,object->vertexList[i]);//find its projection points
@@ -152,20 +166,18 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
             int exists1 = edgeExists(pList[1],compList[1]);
             int exists2 = edgeExists(pList[2],compList[2]);
             // printf("Checking edges: exists0=%d, exists1=%d, exists2=%d\n", exists0, exists1, exists2);
-            if (exists0+exists1+exists2==3){
+            if (exists0+exists1+exists2>=3){
+                // if (fmod(1,exists0)!=0 && !(object->vertexList[i].coords[2]==zmax)||object->vertexList[j].coords[2]==zmax){//xy dotted
+                // cant deal with wierd cases
+                // }
                 Edge_3d edge;
                 edge.loops[0]=NULL;
                 edge.loops[1]=NULL;
                 edge.loopNum=-1;
                 edge.vertices[0]=&(object->vertexList[i]);
                 edge.vertices[1]=&(object->vertexList[j]);
-                // Edge_3d *newEdgeForI = (Edge_3d*)malloc(sizeof(Edge_3d));
-                // *newEdgeForI = edge; // Copy the edge to a new instance
-                object->vertexList[i].edgeList[object->vertexList[i].edgesNum] = &edge;//should I change vertices to have list of pointers to edge instead?
+                object->vertexList[i].edgeList[object->vertexList[i].edgesNum] = &edge;
                 object->vertexList[i].edgesNum += 1;
-
-                // Edge_3d *newEdgeForJ = (Edge_3d*)malloc(sizeof(Edge_3d));
-                // *newEdgeForJ = edge; // Copy the edge to a new instance
                 object->vertexList[j].edgeList[object->vertexList[j].edgesNum] = &edge;
                 object->vertexList[j].edgesNum += 1;
                 if (edgeNum < maxEdges) {
@@ -178,36 +190,6 @@ void ortho_edges (brepObj *object,Orthograpic_set proj,Vertex_2d*** reference){
             // //create 3d edge iff they have all orthographic projections have edge
         }free(pList);
     }
-    // for (int i=0;i<object->vertexNum;i++){//loop throught the 3d vertexes
-    //     for (int j=i;j<object->vertexNum;j++){//check against all other edges
-    //         int exists0;
-    //         int exists1;
-    //         int exists2;
-    //         if (reference[i][0] && reference[j][0] &&
-    //             reference[i][1] && reference[j][1] &&
-    //             reference[i][2] && reference[j][2]) {
-    //             exists0 = edgeExists(*reference[i][0], *reference[j][0]);
-    //             exists1 = edgeExists(*reference[i][1], *reference[j][1]);//SEGMENTATION FAULT!!!! :((((((
-    //             exists2 = edgeExists(*reference[i][2], *reference[j][2]);
-
-    //             // printf("e1 %d, e2 %d, e3 %d \n",exists0, exists1,exists2);
-
-    //             if (exists0==1 && exists1==1 && exists2==1){
-    //                 Edge_3d edge;
-    //                 edge.loops[0]=NULL;
-    //                 edge.loops[1]=NULL;
-    //                 edge.vertices[0]=&(object->vertexList[i]);
-    //                 edge.vertices[1]=&(object->vertexList[j]);
-    //                 if (edgeNum < maxEdges) {
-    //                     list[edgeNum] = edge;
-    //                     edgeNum++;
-    //                 } else {
-    //                 printf("Warning: Max edges exceeded\n");}
-    //             }
-    // //create 3d edge iff they have all orthographic projections have edge
-    //         }
-    //     }
-    //  }
      object->edgeNum=edgeNum;
 
      object->edgeList=list;
@@ -248,10 +230,9 @@ Loop *potential_loops(brepObj *object,Orthograpic_set proj){ //Do BFS to find lo
         currentLoop.edgeList = (Edge_3d*)malloc(sizeof(Edge_3d) * object->edgeNum);
         currentLoop.size = 0;
         currentLoop.counterclock = 1; // Initialize as needed
-        // currentLoop.signList = (int*)malloc(sizeof(int) * object.edgeNum); // Allocate signList
         currentLoop.face = NULL; // Placeholder for face association
         currentLoop.object = object; // Reference to the brepObj
-
+        object->edgeList[i].loopNum=i; //Mark edge as visited
         // Stack for DFS
         int stackIndex = 0;
 
@@ -262,8 +243,14 @@ Loop *potential_loops(brepObj *object,Orthograpic_set proj){ //Do BFS to find lo
             stackIndex-=1;
             Edge_3d* currentEdge = stack[stackIndex];//segment
             // visited[i] = true; // Mark the edge as visited
-            object->edgeList[i].loopNum=0; //Mark edge as visited
-            currentEdge->loopNum=i; //used to track if visited or not
+            if (currentEdge->loopNum==i && currentEdge!=&object->edgeList[i]){
+                continue;
+            }
+            if (currentEdge==&object->edgeList[i] && stackIndex!=0){
+                //have found a loop
+                break;
+            }
+            currentEdge->loopNum=i; //Mark edge as visited
 
             // Add the edge to the current loop
             // if (currentLoop.size < object->edgeNum) {
@@ -350,6 +337,20 @@ int areEdgesCollinear(const Edge_2d *edge1, const Edge_2d *edge2) {
 
     // Check if the vectors are scalar multiples (using cross product)
     return fabs(dx1 * dy2 - dy1 * dx2) < 1e-6; // Use a small threshold for comparison
+}
+
+Vertex_3d* projectVertexOntoPlane(Vertex_3d* vertex, float a, float b, float c, float d) {
+    // Vertex_3d projectedVertex;
+
+    // Calculate the distance from the vertex to the plane
+    float denominator = sqrt(a * a + b * b + c * c);
+    float distance = (a * vertex->coords[0] + b * vertex->coords[1] + c * vertex->coords[2] - d) / denominator;
+
+    // Calculate the projected coordinates
+    vertex->coords[0] = vertex->coords[0] - distance * (a / denominator);
+    vertex->coords[1] = vertex->coords[1] - distance * (b / denominator);
+    vertex->coords[2] = vertex->coords[2] - distance * (c / denominator);
+    return vertex;
 }
 
 

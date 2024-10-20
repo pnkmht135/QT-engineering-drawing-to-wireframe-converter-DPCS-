@@ -219,7 +219,7 @@
    <widget class="QPlainTextEdit" name="transformations">
     <property name="geometry">
      <rect>
-      <x>530</x>
+      <x>520</x>
       <y>70</y>
       <width>121</width>
       <height>211</height>
@@ -237,7 +237,7 @@ S,scaleFactor (for scaling)</string>
    <widget class="QPushButton" name="Transform">
     <property name="geometry">
      <rect>
-      <x>530</x>
+      <x>520</x>
       <y>300</y>
       <width>121</width>
       <height>18</height>
@@ -250,7 +250,7 @@ S,scaleFactor (for scaling)</string>
    <widget class="QLabel" name="label_8">
     <property name="geometry">
      <rect>
-      <x>540</x>
+      <x>530</x>
       <y>50</y>
       <width>91</width>
       <height>16</height>
@@ -258,19 +258,6 @@ S,scaleFactor (for scaling)</string>
     </property>
     <property name="text">
      <string>Input Transformations:</string>
-    </property>
-   </widget>
-   <widget class="QPlainTextEdit" name="slicingSpecs">
-    <property name="geometry">
-     <rect>
-      <x>670</x>
-      <y>70</y>
-      <width>111</width>
-      <height>211</height>
-     </rect>
-    </property>
-    <property name="plainText">
-     <string>a,b,c,d,0/1</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_10">
@@ -283,7 +270,7 @@ S,scaleFactor (for scaling)</string>
      </rect>
     </property>
     <property name="text">
-     <string>Enter name for your .obj file:</string>
+     <string>Enter name for your image:</string>
     </property>
    </widget>
    <widget class="QLineEdit" name="fileName">
@@ -299,36 +286,10 @@ S,scaleFactor (for scaling)</string>
      <string>myObject</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="Slice">
-    <property name="geometry">
-     <rect>
-      <x>670</x>
-      <y>300</y>
-      <width>111</width>
-      <height>18</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Slice</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_9">
-    <property name="geometry">
-     <rect>
-      <x>670</x>
-      <y>50</y>
-      <width>121</width>
-      <height>16</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Input Slicing Specifications</string>
-    </property>
-   </widget>
    <widget class="QLabel" name="label_11">
     <property name="geometry">
      <rect>
-      <x>520</x>
+      <x>510</x>
       <y>330</y>
       <width>261</width>
       <height>20</height>
@@ -341,7 +302,7 @@ S,scaleFactor (for scaling)</string>
    <widget class="QLabel" name="label_12">
     <property name="geometry">
      <rect>
-      <x>520</x>
+      <x>510</x>
       <y>350</y>
       <width>261</width>
       <height>20</height>
@@ -351,56 +312,82 @@ S,scaleFactor (for scaling)</string>
      <string>such that ux^2+uy^2+uz^2 =1 (with accuracy of 0.01)</string>
     </property>
    </widget>
+   <widget class="QPushButton" name="Save">
+    <property name="geometry">
+     <rect>
+      <x>390</x>
+      <y>460</y>
+      <width>121</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Save image</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="Project">
+    <property name="geometry">
+     <rect>
+      <x>650</x>
+      <y>150</y>
+      <width>121</width>
+      <height>18</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Project</string>
+    </property>
+   </widget>
+   <widget class="QPlainTextEdit" name="plane">
+    <property name="geometry">
+     <rect>
+      <x>650</x>
+      <y>100</y>
+      <width>121</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="plainText">
+     <string>a,b,c,d</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_9">
+    <property name="geometry">
+     <rect>
+      <x>660</x>
+      <y>80</y>
+      <width>101</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Input projection plane</string>
+    </property>
+   </widget>
    <widget class="QLabel" name="label_13">
     <property name="geometry">
      <rect>
-      <x>520</x>
-      <y>390</y>
-      <width>261</width>
+      <x>650</x>
+      <y>170</y>
+      <width>91</width>
       <height>20</height>
      </rect>
     </property>
     <property name="text">
-     <string>For slicing, enter the scalar values of a,b,c and d such that</string>
+     <string>Projection plane is:</string>
     </property>
    </widget>
    <widget class="QLabel" name="label_14">
     <property name="geometry">
      <rect>
-      <x>520</x>
-      <y>410</y>
-      <width>261</width>
+      <x>650</x>
+      <y>190</y>
+      <width>91</width>
       <height>20</height>
      </rect>
     </property>
     <property name="text">
-     <string>a*x+b*y+c*z=d describes the slicing plane</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_15">
-    <property name="geometry">
-     <rect>
-      <x>520</x>
-      <y>430</y>
-      <width>251</width>
-      <height>20</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Then enter 0 or 1 to decide if the part of the object such </string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_16">
-    <property name="geometry">
-     <rect>
-      <x>520</x>
-      <y>450</y>
-      <width>251</width>
-      <height>20</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>a*x+b*y+c*z&lt;d is kept (0) or a*x+b*y+c*z&gt;d is kept</string>
+     <string>ax+by+cz=d</string>
     </property>
    </widget>
   </widget>
