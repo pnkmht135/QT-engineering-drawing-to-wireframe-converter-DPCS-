@@ -88,14 +88,15 @@ void MainWindow::on_submitGraphs_clicked() {
                 graph.edgeList[i] = {{graph.vertexList[vIndex1], graph.vertexList[vIndex2]},0, &graph};
                 graph.vertexList[vIndex1].edgeList[graph.vertexList[vIndex1].edgesNum++] = graph.edgeList[i];
                 graph.vertexList[vIndex2].edgeList[graph.vertexList[vIndex2].edgesNum++] = graph.edgeList[i];
-            }if (vertices[4].toInt()==1){
-                // store dotted edge for handling later incase line got split into dotted and undotted segment
-                dots[numdots].dotted=1;
-                dots[numdots]={{graph.vertexList[vIndex1], graph.vertexList[vIndex2]}, vertices[4].toInt(), &graph};
-                refdots[2*numdots]=&graph.vertexList[vIndex1];
-                refdots[2*numdots+1]=&graph.vertexList[vIndex2];
-                numdots+=1;
             }
+            //if (vertices[4].toInt()==1){
+                // store dotted edge for handling later incase line got split into dotted and undotted segment
+            //     dots[numdots].dotted=1;
+            //     dots[numdots]={{graph.vertexList[vIndex1], graph.vertexList[vIndex2]}, vertices[4].toInt(), &graph};
+            //     refdots[2*numdots]=&graph.vertexList[vIndex1];
+            //     refdots[2*numdots+1]=&graph.vertexList[vIndex2];
+            //     numdots+=1;
+            // }
             else {
                 qDebug() << "Edge vertices not found:" << vertices;
                 cout<< "Input valid Edges, edge without vertices found";
@@ -205,9 +206,10 @@ void MainWindow::on_Transform_clicked() {
                     double ux= instructions[1].toDouble();
                     double uy= instructions[2].toDouble();
                     double uz= instructions[3].toDouble();
-                    if(1-(ux*ux+uy*uy+uz*uz)>0.01){ //check that a unit vector is entered
+
+                    if(1-(ux*ux+uy*uy+uz*uz)>0.01 || 1-(ux*ux+uy*uy+uz*uz)<-0.01 ){ //check that a unit vector is entered
                         qDebug() << "Please submit a valid transformation.";
-                        continue;
+                        break;
                     }
                     double deg=instructions[4].toDouble()* (M_PI / 180.0);
                     double cos0=cos(deg);
